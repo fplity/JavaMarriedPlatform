@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.ExpenseMapper">
+    <select id="getAll" resultType="com.xf.entity.Expense">
+        SELECT e.id, e.merchantId, m.name AS merchantName, e.title, e.category, e.amount,
+               e.status, e.payDate, e.notes
+        FROM expense e LEFT JOIN merchant m ON e.merchantId = m.id
+            AND (e.userId = m.userId OR EXISTS
+                (SELECT 1 FROM userProfile p WHERE p.userId=m.userId AND p.roleCode IN ('ADMIN','MERCHANT')))
+        WHERE e.userId = #{userId}
+        <if test="merchantId != null">AND e.merchantId = #{merchantId}</if>
+        ORDER BY e.payDate DESC, e.id DESC
+    </select>
+    <select id="linkedMerchant" resultType="long">
+        SELECT merchantId FROM expense WHERE userId = #{userId} AND id = #{id} FOR UPDATE
+    </select>
+    <insert id="add" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO expense (userId, merchantId, title, category, amount, status, payDate, notes)
+        VALUES (#{userId}, #{merchantId}, #{title}, #{category}, #{amount}, #{status}, #{payDate}, #{notes})
+    </insert>
+    <update id="update">
+        UPDATE expense SET merchantId = #{merchantId}, title = #{title}, category = #{category},
+            amount = #{amount}, status = #{status}, payDate = #{payDate}, notes = #{notes}
+        WHERE userId = #{userId} AND id = #{id}
+    </update>
+    <!-- 只更新支付信息。其他页面已经登记过或更改了金额时，拒绝重复提交。 -->
+    <update id="markPaid">
+        UPDATE expense SET status = '已支付', payDate = #{payDate}
+        WHERE userId = #{userId} AND id = #{id} AND amount = #{amount}
+            AND status IN ('待支付', '待结算')
+    </update>
+    <delete id="delete">
+        DELETE FROM expense WHERE userId = #{userId} AND id = #{id}
+    </delete>
+</mapper>

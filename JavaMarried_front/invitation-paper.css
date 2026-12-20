@@ -1,0 +1,186 @@
+/* 这份样式同时用于模板缩略图、实际预览和导出的独立文件。尺寸以喜帖本身的宽度计算。 */
+.iv-paper {
+    container-type: inline-size;
+    container-name: invite;
+    --iv-song: WeddingSong, "Songti SC", STZhongsong, SimSun, "Noto Serif SC", serif;
+    --iv-roman: Bodoni, Georgia, "Times New Roman", serif;
+    --iv-hand: Pinyon, "Snell Roundhand", cursive;
+    --iv-ground: #faf6ed;
+    --iv-ink: #4b3927;
+    --iv-accent: #916a3e;
+    width: 100%;
+    overflow: hidden;
+    background: var(--iv-ground);
+    color: var(--iv-ink);
+    font-family: var(--iv-song);
+    font-weight: 400;
+    text-align: center;
+    font-synthesis: none;
+    overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+.iv-paper, .iv-paper *, .iv-paper *::before, .iv-paper *::after {box-sizing: border-box}
+.iv-paper p {margin: 0}
+.iv-paper svg {display: block; flex: none}
+.iv-page {container-type: inline-size; min-width: 0}
+.iv-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    position: relative;
+    min-height: 145cqw;
+    padding: 9cqw 6cqw;
+    line-height: 1;
+    overflow: hidden;
+}
+.iv-picture {overflow: hidden; position: relative; flex: none}
+.iv-paper .iv-picture img {width: 100%; height: 100%; display: block; position: absolute; inset: 0; object-fit: cover}
+.iv-paper .iv-script {font: 400 12cqw/1.18 var(--iv-hand)}
+.iv-paper .iv-label {font: 500 3.25cqw/1.6 var(--iv-song); letter-spacing: .42em; padding-left: .42em}
+.iv-paper .iv-names {
+    width: 100%; display: flex; justify-content: center; align-items: center; gap: 3.8cqw;
+    font: 580 7.55cqw/1.45 var(--iv-song); letter-spacing: .06em;
+}
+.iv-names bdi {min-width: 0; max-width: 43%; text-wrap: balance}
+.iv-names i {font: 400 1.28em/.83 var(--iv-hand); flex: none; margin: .18em 0 0; letter-spacing: 0}
+.iv-paper .iv-smaller {font-size: 5.5cqw; gap: 2.5cqw}
+.iv-paper .iv-stacked {font-size: 4.9cqw; flex-direction: column; gap: 1cqw}
+.iv-stacked bdi {max-width: 96%}
+.iv-paper .iv-date {font: 480 4.55cqw/1.4 var(--iv-roman); letter-spacing: .145em; padding-left: .145em}
+.iv-flourish {width: 29cqw; margin: auto; color: var(--iv-accent)}
+
+/* 光影全幅。姓名区加深，浅色自选照片上也能看清。 */
+.iv-lake .iv-cover {color: #fffaf0; padding-block: 12cqw 11cqw; justify-content: space-between; background: #423525}
+.iv-lake .iv-picture {position: absolute; inset: 0; z-index: -2}
+.iv-lake .iv-picture img {object-position: 61% 50%}
+.iv-lake .iv-cover::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to bottom,#15120799,transparent 32%,transparent 52%,#211708cf 100%);
+}
+.iv-lake .iv-script {font-size: 14.1cqw; transform: rotate(-4deg); text-shadow: 0 .5cqw 2.5cqw #39291652}
+.iv-lake-title {width: 100%; margin-top: 43cqw; text-shadow: 0 .4cqw 2cqw #1e170d7a}
+.iv-lake .iv-label {display: flex; align-items: center; justify-content: center; gap: 3cqw; font-size: 3.1cqw}
+.iv-lake .iv-label::before,.iv-lake .iv-label::after {content: ""; width: 11cqw; height: 1px; background: #fff8dfaf}
+.iv-lake .iv-names {margin: 4cqw 0 3.4cqw}
+.iv-lake .iv-names i {color: #f9ddb0}
+.iv-lake .iv-date {font-size: 4.85cqw}
+.iv-lake .iv-cover:has(.iv-stacked) .iv-lake-title {margin-top: 49cqw}
+
+/* 朱砂底、金线回纹、圆形月洞门和自绘双喜。 */
+.iv-joy {--iv-ground: #fff3df; --iv-ink: #78241e; --iv-accent: #9a451e}
+.iv-joy .iv-cover {
+    background: radial-gradient(ellipse at 44% 40%,#b4302a,#92201e 64%,#761718);
+    color: #ffdfaa; padding: 12cqw 9cqw;
+}
+.iv-joy .iv-cover::before,.iv-joy .iv-corners {
+    content: ""; position: absolute; inset: 4.5cqw; pointer-events: none; border: .25cqw solid #e5b777b0;
+}
+.iv-joy .iv-corners {inset: 5.7cqw; border-color: #f4cc8e6b; clip-path: polygon(0 0,100% 0,100% 100%,0 100%)}
+.iv-corners::before,.iv-corners::after {
+    content: ""; position: absolute; width: 9cqw; height: 9cqw;
+    border-radius: 50%; border: .32cqw solid #f5c581; background: #8f1e1e;
+    box-shadow: 0 0 0 .7cqw #8f1e1e, 0 0 0 .92cqw #f5c581;
+}
+.iv-corners::before {top:-4.5cqw;left:-4.5cqw;box-shadow: 88.1cqw 0 #8f1e1e,88.1cqw 0 0 .32cqw #f5c581}
+.iv-corners::after {bottom:-4.5cqw;right:-4.5cqw;box-shadow: -88.1cqw 0 #8f1e1e,-88.1cqw 0 0 .32cqw #f5c581}
+.iv-joy-mark {width: 15cqw; margin: 0 auto; color: inherit}
+.iv-moon {display: flex; width: 100%; align-items: center; justify-content: space-between; margin: 6.6cqw 0}
+.iv-moon span {writing-mode: vertical-rl; font-size: 3cqw; line-height: 1.4; letter-spacing: .65em}
+.iv-joy .iv-picture {
+    width: 56cqw; height: 56cqw; border-radius: 50%; border: .45cqw solid #f5c581;
+    box-shadow: 0 0 0 .95cqw #921b1b,0 0 0 1.15cqw #f7cc898a;
+}
+.iv-joy .iv-names {color: #ffebc7}
+.iv-joy .iv-names i {font-size: 1.07em; color: #f7c679}
+.iv-joy .iv-date {font-size: 4.1cqw; margin: 2.6cqw 0 4.5cqw}
+.iv-joy .iv-label {font-size: 2.9cqw; letter-spacing: .6em; padding-left: .6em}
+
+/* 花园拱窗与两侧枝叶。 */
+.iv-garden {--iv-ground: #f7f5e9; --iv-ink: #2e4b36; --iv-accent: #617852}
+.iv-garden .iv-cover {background: linear-gradient(157deg,#ecefe0,#fffdf3 50%,#eff0df); padding-block: 10cqw 7cqw}
+.iv-garden .iv-script {font-size: 11.8cqw; color: #36513a}
+.iv-arch {width: 100%; position: relative; margin: 5cqw 0 7cqw}
+.iv-garden .iv-picture {
+    margin: auto; width: 62cqw; height: 70cqw; border-radius: 32cqw 32cqw 1cqw 1cqw;
+    outline: .25cqw solid #8d9b77; outline-offset: 1.35cqw;
+}
+.iv-sprig {position: absolute; width: 20cqw; bottom: -1cqw; color: #68805b; z-index: 1}
+.iv-sprig:first-child {left: -2cqw; transform: rotate(13deg)}
+.iv-sprig:last-child {right: -2cqw; transform: scaleX(-1) rotate(13deg)}
+.iv-garden .iv-names i {color: #7b895e}
+.iv-garden .iv-date {margin: 2cqw 0 3cqw; font-size: 4cqw}
+.iv-garden .iv-cover .iv-flourish {margin: 0; width: 23cqw}
+
+/* 山海画报以婚期为刊头，山景为跨页照片。 */
+.iv-ridge {--iv-ground: #e7edf0; --iv-ink: #193c49; --iv-accent: #3b6571}
+.iv-ridge .iv-cover {background: #183b45; color: #f4f0e6; padding: 9cqw 0 0; justify-content: flex-start}
+.iv-mast {
+    display: flex; align-items: center; justify-content: space-between; width: 84%;
+    border-bottom: .25cqw solid #d8e5e370; padding-bottom: 3cqw;
+    font: 500 3.25cqw/1.4 var(--iv-roman); letter-spacing: .2em;
+}
+.iv-ridge-day {font: 400 19cqw/1.16 var(--iv-roman); letter-spacing: -.035em; margin: 3cqw 0 7cqw}
+.iv-ridge-day i {font: 400 .82em/1 var(--iv-roman); margin-inline: 3cqw; color: #bdd0d0}
+.iv-ridge .iv-picture {width: 100%; height: 63cqw}
+.iv-ridge-caption {display: grid; gap: 2cqw; width: 100%; margin-block: auto; padding: 6cqw}
+.iv-ridge .iv-label {color: #c2d5d7; font-size: 2.95cqw}
+.iv-ridge .iv-names i {color: #afc8cb}
+
+/* 婚礼信息是可选中、可复制的文字，留空的选填字段不占位置。 */
+.iv-details {padding: 13.5cqw 8cqw 9cqw; line-height: 1.8; background: var(--iv-ground); color: var(--iv-ink)}
+.iv-details .iv-joy-mark {width: 9cqw}
+.iv-garden .iv-details {padding-top: 3cqw}
+.iv-details .iv-note {margin: 6.5cqw auto 8cqw; font: 480 4.25cqw/2 var(--iv-song); white-space: pre-line; text-wrap: pretty}
+.iv-rule {width: 12cqw; height: 1px; margin-inline: auto; background: var(--iv-accent); opacity: .6}
+.iv-kicker {margin: 8cqw 0 1.8cqw; font: 500 3.2cqw/1.6 var(--iv-song); letter-spacing: .35em; padding-left: .35em; color: var(--iv-accent)}
+.iv-when,.iv-where {font: 620 5.35cqw/1.6 var(--iv-song); text-wrap: balance}
+.iv-week,.iv-details .iv-address {font: 400 3.9cqw/1.75 var(--iv-song); margin-top: 1.2cqw}
+.iv-details .iv-calendar {
+    display: inline-flex; gap: 1.8cqw; align-items: center; padding: 2.7cqw 5cqw; margin: 8cqw auto 0;
+    border: 1px solid currentColor; border-radius: 20cqw; color: var(--iv-ink);
+    font: 500 3.65cqw/1.5 var(--iv-song); letter-spacing: .08em; text-decoration: none;
+}
+.iv-calendar svg {width: 4cqw; height: 4cqw}
+.iv-sign {font: 400 10cqw/1.45 var(--iv-hand); margin-top: 10cqw; color: var(--iv-accent); transform: rotate(-4deg)}
+/* 宽屏像打开的纸质请柬。窄屏和编辑器侧边预览按封面、正文依次阅读。 */
+@container invite (min-width: 700px) {
+    .iv-sheet {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch}
+    .iv-cover {height: 100%}
+    .iv-details {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        min-height: 100%; padding: 9cqw 8cqw 7cqw;
+        box-shadow: inset 3cqw 0 5cqw -4cqw #473a2736;
+    }
+    .iv-details > * {max-width: 100%; flex: none}
+    .iv-details .iv-flourish {margin: 0 auto}
+    .iv-details .iv-note {margin-block: 5.5cqw 6cqw; font-size: 4.1cqw}
+    .iv-details .iv-kicker {margin-top: 6.3cqw}
+    .iv-details .iv-calendar {margin-top: 7cqw}
+    .iv-details .iv-sign {margin-top: 6cqw}
+    .iv-garden .iv-details {padding-top: 8cqw}
+}
+/* 遇到不支持容器宽度单位的旧版内置浏览器，保留图片和文字阅读顺序。 */
+@supports not (width: 1cqw) {
+    .iv-paper .iv-cover,.iv-paper .iv-details {display: block; padding: 28px 24px; line-height: 1.8}
+    .iv-paper .iv-picture {position: relative; width: 100%; height: auto; margin: 16px auto; z-index: 0; border-radius: 4px}
+    .iv-paper .iv-picture img {position: static; height: auto}
+    .iv-paper .iv-moon {display: block}
+    .iv-cover::after,.iv-corners,.iv-sprig,.iv-moon span {display: none}
+    .iv-paper .iv-names {font-size: 22px; gap: 12px}
+    .iv-paper .iv-label,.iv-kicker {font-size: 14px; margin: 20px auto 4px}
+    .iv-paper .iv-script,.iv-sign {font: 32px/1.5 var(--iv-hand)}
+    .iv-sign {margin-top: 30px}
+    .iv-ridge-day,.iv-where,.iv-when {font-size: 20px}
+    .iv-details .iv-note {margin: 22px auto; line-height: 2}
+    .iv-details .iv-calendar {font-size: 15px; gap: 7px; padding: 8px 16px; margin-top: 23px}
+    .iv-calendar svg {width: 16px; height: 16px}
+    .iv-joy-mark,.iv-flourish {width: 60px}
+}
+@media print {
+    .iv-paper {print-color-adjust: exact; -webkit-print-color-adjust: exact}
+    .iv-cover,.iv-details {break-inside: avoid}
+    .iv-details .iv-calendar {display: none}
+}

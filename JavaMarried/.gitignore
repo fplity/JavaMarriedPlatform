@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.smarttomcat/
+*.log
+*.mv.db
+*.trace.db
+db.local.properties

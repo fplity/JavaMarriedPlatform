@@ -1,0 +1,37 @@
+# Local work records, exports and course submissions
+/.codex/
+/NVIDIA Corporation/
+/output/
+/outputs/
+/*.zip
+/*.docx
+/禧联云项目优化与功能设计提示词及模型回答.md
+/需求文档.txt
+/requirements_utf8.txt
+
+# Build products, IDE state and local data
+target/
+node_modules/
+.idea/
+.vscode/
+*.iml
+*.log
+*.mv.db
+*.trace.db
+*.lock.db
+.JavaMarried/
+.DS_Store
+Thumbs.db
+
+# Machine-specific database and AI configuration
+db.local.properties
+.env
+.env.*
+!.env.example
+婚礼ai智能体配置/
+config.txt
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks

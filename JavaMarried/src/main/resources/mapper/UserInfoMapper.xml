@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.UserInfoMapper">
+    <sql id="profile">
+        u.id, u.account, u.versionNo, p.roleCode AS `role`, p.enabled, p.localOnly,
+        p.displayName, p.phone, p.city, p.weddingDate
+    </sql>
+    <sql id="profiles">
+        FROM userInfo u JOIN userProfile p ON p.userId = u.id
+    </sql>
+    <select id="getByAccount" resultType="com.xf.entity.UserInfo">
+        SELECT <include refid="profile"/>, u.budget, u.passwordHash, u.recoveryHash
+        <include refid="profiles"/> WHERE u.account = #{account}
+    </select>
+    <select id="getById" resultType="com.xf.entity.UserInfo">
+        SELECT <include refid="profile"/>, u.budget <include refid="profiles"/> WHERE u.id = #{id}
+    </select>
+    <insert id="add" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO userInfo (account, passwordHash, recoveryHash, budget)
+        VALUES (#{account}, #{passwordHash}, #{recoveryHash}, #{budget})
+    </insert>
+    <!-- 仅为尚未迁移的旧账号导入一次收藏，取消收藏后重启不会恢复。 -->
+    <insert id="importFavorites">
+        INSERT INTO merchantFavorite(userId,merchantId)
+        SELECT m.userId,m.id FROM merchant m LEFT JOIN userProfile p ON p.userId = m.userId
+        WHERE p.userId IS NULL AND m.favorite = TRUE
+    </insert>
+    <insert id="fillProfiles">
+        INSERT INTO userProfile(userId)
+        SELECT u.id FROM userInfo u LEFT JOIN userProfile p ON p.userId = u.id WHERE p.userId IS NULL
+    </insert>
+    <insert id="addProfile">
+        INSERT INTO userProfile (userId, roleCode, localOnly, displayName)
+        VALUES (#{id}, #{role}, #{localOnly}, #{displayName})
+    </insert>
+    <update id="updateProfile">
+        UPDATE userProfile SET displayName = #{displayName}, phone = #{phone},
+            city = #{city}, weddingDate = #{weddingDate} WHERE userId = #{id}
+    </update>
+    <update id="allowServerLogin">
+        UPDATE userProfile SET localOnly = FALSE WHERE userId = #{id}
+    </update>
+    <update id="setEnabled">
+        UPDATE userProfile SET enabled = #{enabled}
+        WHERE userId = #{id} AND roleCode IN ('CUSTOMER','MERCHANT') AND enabled != #{enabled}
+    </update>
+    <update id="revokeSessions">
+        UPDATE userInfo SET versionNo = versionNo + 1 WHERE id = #{id}
+    </update>
+    <sql id="filters">
+        <where>
+            <if test="keyword != ''">
+                AND (LOCATE(LOWER(#{keyword}),LOWER(u.account)) > 0
+                OR LOCATE(LOWER(#{keyword}),LOWER(p.displayName)) > 0
+                OR LOCATE(#{keyword},p.phone) > 0 OR LOCATE(#{keyword},p.city) > 0)
+            </if>
+            <if test="state == 'enabled'">AND p.enabled = TRUE</if>
+            <if test="state == 'disabled'">AND p.enabled = FALSE</if>
+        </where>
+    </sql>
+    <select id="countUsers" resultType="int">
+        SELECT COUNT(*) <include refid="profiles"/> <include refid="filters"/>
+    </select>
+    <select id="users" resultType="com.xf.entity.UserInfo">
+        SELECT <include refid="profile"/>,
+            (SELECT COUNT(*) FROM booking b WHERE b.userId = u.id) AS bookingCount
+        <include refid="profiles"/> <include refid="filters"/>
+        ORDER BY p.roleCode ASC, u.id DESC LIMIT #{limit} OFFSET #{offset}
+    </select>
+    <update id="changePassword">
+        UPDATE userInfo SET passwordHash = #{passwordHash}, versionNo = versionNo + 1
+        WHERE id = #{id} AND versionNo = #{versionNo}
+    </update>
+    <!-- 只有凭恢复码自助找回时，才消耗旧码并签发新码。 -->
+    <update id="resetWithCode">
+        UPDATE userInfo SET passwordHash = #{passwordHash}, recoveryHash = #{recoveryHash},
+            versionNo = versionNo + 1
+        WHERE id = #{id} AND versionNo = #{versionNo}
+    </update>
+    <update id="setBudget">
+        UPDATE userInfo SET budget = #{budget} WHERE id = #{id}
+    </update>
+</mapper>

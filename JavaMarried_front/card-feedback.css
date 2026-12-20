@@ -1,0 +1,268 @@
+/* 打开图片或详情时，遮罩覆盖滚动条预留的边缘。 */
+html:has(#vendors:not([hidden])):has(dialog[open]) { scrollbar-gutter: auto; }
+/* 商家卡片的交互层。外层保留命中区域，悬停时相邻卡片不移动。 */
+.card-slot { position: relative; min-width: 0; border-radius: 15px; }
+.card-slot > .merchant-card { height: 100%; }
+.card-slot::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 12px 26px -8px #542a2e28, 0 4px 8px -3px #4d29210c; opacity: 0;
+}
+.card-slot:has(:focus-visible)::before { opacity: 1; }
+.card-slot .merchant-card:has(.compare-toggle[aria-pressed="true"]) {
+    border-color: #b87885; box-shadow: 0 0 0 1px #9d445c20, var(--shadow);
+}
+.card-slot .name:focus-visible { outline: none; }
+.card-slot .name:focus-visible::after { border-width: 2px; }
+.card-slot .name:active::after { background: #52192908; }
+.card-slot .cover-photo img { -webkit-user-drag: none; user-select: none; }
+.card-slot .merchant-card:has(.card-steps) .name,
+.card-slot .merchant-card:has(.card-steps) .name::after { touch-action: pan-y pinch-zoom; user-select: none; }
+.card-slot .merchant-card[data-dragging] .name { cursor: grabbing; }
+.card-slot .merchant-card[data-dragging] .cover-photo img { transition: none; }
+.previous-plan-photo { pointer-events: none; opacity: 1; }
+.view-photo .previous-plan-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.previous-plan-photo.leaving { opacity: 0; }
+.card-slot .merchant-card[data-swipe] .card-steps { opacity: 1; pointer-events: none; }
+.card-slot .merchant-card[data-swipe="1"] [data-step="1"],
+.card-slot .merchant-card[data-swipe="-1"] [data-step="-1"] { color: var(--deep); background: var(--cream); }
+.card-slot .merchant-card[aria-busy="true"] :is(.name, .view-plans),
+.favorite[aria-busy="true"] { cursor: progress; }
+.card-slot .card-book, .card-slot .price, .card-slot .card-spec { font-variant-numeric: tabular-nums; }
+.card-slot .card-book { min-height: 34px; }
+.card-slot .photo-tools:empty { display: none; }
+.card-slot .photo-tools .icon-btn:focus-visible, .card-steps button:focus-visible {
+    outline: 2px solid white; outline-offset: 1px; box-shadow: 0 0 0 4px var(--deep);
+}
+
+/* 各输入方式都能直接看到切换入口，箭头预览仅用于精确指针。 */
+.card-steps, .card-notice {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; color: white;
+    background: linear-gradient(115deg,#2d211de6,#241c1bbd);
+    border: 1px solid #ffffff47; box-shadow: 0 2px 6px #24140e18, inset 0 1px #ffffff0c;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); user-select: none;
+}
+.card-steps {
+    right: 11px; bottom: 10px; border-radius: 10px; font-size: 12px; line-height: 1;
+    font-variant-numeric: tabular-nums; cursor: default;
+}
+.card-steps button {
+    position: relative; display: grid; place-items: center; color: white;
+    border-radius: 9px; width: 31px; height: 30px;
+}
+.card-steps button::before { content: ""; position: absolute; inset: -6px -3px; }
+.card-steps .icon { stroke-width: 2; }
+.step-count { display: inline-flex; justify-content: center; align-items: baseline; gap: 4px; min-width: 27px; color: #f9eee6; }
+.step-count b { font-size: 13px; font-weight: 680; color: white; }
+.step-count span { opacity: .64; }
+.card-slot .cover-photo:has(.card-steps) .category-label { max-width: calc(100% - 124px); bottom: 12px; }
+.card-slot .category-label { min-width: 0; }
+.card-slot .step-count, .card-slot .card-steps { -webkit-tap-highlight-color: transparent; }
+.card-slot .step-count { pointer-events: none; }
+.card-notice {
+    top: 13px; left: 12px; max-width: calc(100% - 112px); border-radius: 9px; gap: 5px;
+    padding: 6px 9px; min-height: 30px; font-size: 12px; line-height: 1.4; font-weight: 500;
+    opacity: 0; pointer-events: none;
+}
+.card-notice { color: var(--deep); background: #fffaf5f5; border-color: #fff9; }
+.card-notice .icon { stroke-width: 2.4; }
+.step-hint { display: none; }
+@media (hover:hover) and (pointer:fine) and (min-width:741px) {
+    .step-hint {
+        display: block; position: absolute; right: 0; bottom: calc(100% + 8px); white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis; max-width: calc(100cqi - 92px); width: max-content;
+        color: var(--ink); background: #fffdf9fa; font-size: 12px; line-height: 1.5;
+        padding: 6px 10px; border-radius: var(--radius-sm); box-shadow: 0 3px 14px #24140e24;
+        opacity: 0; pointer-events: none; transform-origin: bottom right;
+    }
+    .card-steps button:hover:not(:focus-visible,:active,[data-used]) .step-hint,
+    .merchant-card[data-swipe="1"] [data-step="1"] .step-hint,
+    .merchant-card[data-swipe="-1"] [data-step="-1"] .step-hint { opacity: 1; }
+}
+@media (hover:hover) and (pointer:fine) and (min-width:741px) and (prefers-reduced-motion:no-preference) {
+    .step-hint { transform: translateY(8%) scale(.97); transition: opacity 125ms var(--ease-out), transform 125ms var(--ease-out); }
+    .card-steps button:hover:not(:focus-visible,:active,[data-used]) .step-hint { transform: none; transition-delay: 150ms; }
+    .card-steps[data-preview] button:hover .step-hint { transition-delay: 0ms; transition-duration: 0ms; }
+    .merchant-card[data-swipe] .step-hint { transform: none; }
+}
+.card-notice.shown { opacity: 1; }
+.card-slot .photo-tools .favorite[aria-pressed="true"] {
+    color: var(--wine); background: #fff8f6; border-color: #fffc;
+}
+.card-slot .photo-tools .compare-toggle[aria-pressed="true"],
+.detail .photo-tools .compare-toggle[aria-pressed="true"] {
+    color: white; background: var(--wine); border-color: #fff9;
+}
+.card-slot .photo-tools :is(.favorite,.compare-toggle):active:not([aria-busy="true"]),
+.card-steps button:active { background: var(--merlot-100); color: var(--deep); }
+.card-slot .card-book:active { color: white; background: var(--deep); }
+.card-slot .name:focus-visible, .merchant-list .table-name:focus-visible { color: var(--wine); }
+.merchant-list tbody tr:has(.compare-toggle[aria-pressed="true"]) { background: #fcf4f3; }
+.merchant-list tbody tr:has(:focus-visible) { background: var(--merlot-50); }
+
+@media (hover:hover) and (pointer:fine) {
+    .card-slot:hover::before { opacity: 1; }
+    .card-slot:hover .merchant-card { border-color: #dcc6bd; box-shadow: var(--shadow); }
+    .card-slot:hover .name { color: var(--deep); }
+    .card-slot:hover .view-plans { background: var(--merlot-100); }
+    .card-slot .card-book.view-plans:hover { color: white; background: var(--wine); box-shadow: var(--button-shadow); }
+    .card-steps button:hover { background: #ffffff26; }
+    .card-steps button:active { color: var(--deep); background: #fff; }
+    .card-slot .photo-tools .icon-btn:hover { box-shadow: 0 2px 8px #2016112b; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .card-slot:not(:has(:focus-visible))::before { transition: opacity 160ms var(--ease-out); }
+    .card-slot .cover-photo img { transition: transform 160ms var(--ease-out); }
+    .card-slot .cover-photo .previous-plan-photo, .view-photo .previous-plan-photo {
+        transition: opacity 150ms var(--ease-out);
+    }
+    @starting-style { .previous-plan-photo.leaving { opacity: 1; } }
+    .card-slot:not(:has(:focus-visible)) .card-notice {
+        transition: opacity 125ms var(--ease-out), transform 150ms var(--ease-out);
+    }
+    .card-notice:not(.shown) { transform: translateY(-12%); }
+    .card-slot .card-book, .card-steps button,
+    .photo-tools .icon-btn .icon, .favorite .icon, .compare-toggle .icon,
+    .plan-indicator .icon { transition: transform 100ms var(--ease-out), opacity 125ms var(--ease-out); }
+    .card-steps button:active:not(:focus-visible), .card-slot .card-book:active:not(:focus-visible) {
+        transform: scale(.97); transition-duration: 140ms;
+    }
+    :is(.photo-tools, .merchant-list) .icon-btn:active:not(:focus-visible) .icon {
+        transform: scale(.92); transition-duration: 140ms;
+    }
+    :is(.photo-tools, .merchant-list) .favorite[aria-pressed="true"]:not(:focus-visible,:active) .icon { transform: scale(1.08); }
+    :is(.photo-tools, .merchant-list) .favorite[aria-busy="true"] .icon { opacity: .58; }
+    .plan-option:not(:has(:focus-visible)) input:not(:checked) + .plan-indicator .icon { transform: scale(.9); opacity: 0; }
+    .plan-option:has(:focus-visible) .plan-indicator .icon { transition: none; }
+    .service-detail .plan-details { transition: opacity 160ms var(--ease-out); }
+    @starting-style {
+        .service-detail .plan-option:not(:has(:focus-visible)) input:checked ~ .plan-details { opacity: 0; }
+    }
+}
+.popover .tilt-setting { display: none; }
+[data-tilt]:not(.card-slot) { display: contents; }
+@media (hover:hover) and (pointer:fine) {
+    .popover .tilt-setting { display: flex; padding: 5px 9px 5px 12px; gap: 11px; white-space: nowrap; }
+    #card-tilt-mode {
+        margin-left: auto; width: 90px; height: 31px; padding: 0 4px 0 7px; border-radius: 7px;
+        background-color: var(--linen-50); border-color: var(--line); color: var(--deep); font-size: 13px;
+    }
+    [data-tilt]:not(.card-slot) { display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; }
+    .gallery > [data-tilt] { scroll-snap-align: start; }
+    /* 仅在项目偏好允许时生效，不改变页面其他元素的减少动态效果设置。 */
+    html[data-card-tilt]:not([data-keyboard]) [data-tilt] > * {
+        transition: transform 180ms var(--ease-out) !important;
+    }
+    html[data-card-tilt]:not([data-keyboard]) [data-tilt]:hover > * { transition-duration: 100ms !important; }
+    html[data-card-tilt]:not([data-keyboard]) [data-tilt] > :is(.merchant-card, .inv-template):has(:is(.name, .inv-use):active:not(:focus-visible)),
+    html[data-card-tilt]:not([data-keyboard]) [data-tilt] > .folio:active:not(:focus-visible) {
+        transform: translateY(-1px) scale(.995); transition-duration: 140ms !important;
+    }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+    .card-slot:hover .merchant-card .cover-photo img { transform: scale(1.025); }
+    .card-slot:hover .view-plans .icon { transform: translateX(2px); }
+    .card-slot .photo-tools .icon-btn:hover:not(:active,:focus-visible) { transform: translateY(-1px); }
+}
+@media (hover:none), (pointer:coarse), (max-width: 740px) {
+    .card-steps button { width: 36px; height: 36px; }
+    .card-steps button::before { inset: -4px; }
+    .card-slot .cover-photo:has(.card-steps) .category-label { bottom: 15px; max-width: calc(100% - 134px); }
+    .card-slot .photo-tools { gap: 9px; }
+    .card-slot .photo-tools .icon-btn::before { content: ""; position: absolute; inset: -4px; }
+    .card-slot .cover-photo .photo-tools .icon-btn { position: relative; inset: auto; width: 36px; height: 36px; }
+    .card-slot .card-book { min-height: 38px; }
+    .card-slot .card-book::after { content: ""; position: absolute; inset: -3px 0; }
+}
+@container (max-width: 242px) {
+    .card-slot .category-label { font-size: 11px; gap: 4px; left: 9px; padding-inline: 6px; }
+    .card-slot .card-steps { right: 9px; }
+    .card-slot .card-steps button { width: 28px; }
+    .card-slot .cover-photo:has(.card-steps) .category-label { max-width: calc(100% - 112px); }
+    .card-steps button::before { inset: -5px -4px; }
+    .card-notice { left: 9px; padding-inline: 6px; font-size: 11px; gap: 3px; }
+}
+@media (forced-colors:active) {
+    .card-slot .merchant-card:has(.compare-toggle[aria-pressed="true"]) { border: 2px solid Highlight; }
+    .card-steps, .card-notice, .card-slot .category-label { color: CanvasText; background: Canvas; border-color: CanvasText; }
+    .card-steps button { color: ButtonText; }
+    .card-slot .icon-btn[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
+
+/* 报价内容直接更新，只让图标、说明和浮层反馈操作，避免数字滚动或布局跳动。 */
+@media (prefers-reduced-motion:no-preference) {
+    #comparison-tray:not([hidden]):not(:has(:focus-visible)) {
+        transition: transform 180ms var(--ease-out), opacity 150ms var(--ease-out);
+    }
+    @starting-style {
+        body:not(:has(:focus-visible)) #comparison-tray:not([hidden]) { transform: translateY(10%); opacity: 0; }
+    }
+}
+/* 空搜索框无需为清除按钮占位，窄桌面仍显示完整的编号提示。 */
+#search input:placeholder-shown { padding-right: 14px; }
+@media (min-width: 741px) {
+    @container desk (min-width: 570px) and (max-width: 810px) {
+        #search { width: clamp(222px, 30cqi, 245px); }
+    }
+}
+@media (min-width:741px) {
+    #vendors .page-heading #compare-open { position: relative; }
+    #vendors .page-heading #compare-open .tiny-count {
+        position: absolute; right: -6px; top: -7px; background: var(--wine); line-height: 18px;
+        min-width: 18px; color: white; border: 1px solid var(--paper);
+    }
+}
+body[data-page="merchants"]:has(#comparison-tray:not([hidden])) > #toast { bottom: 96px; }
+@media (max-width:740px) {
+    body[data-page="merchants"]:has(#comparison-tray:not([hidden])) > #toast { bottom: calc(146px + env(safe-area-inset-bottom)); }
+}
+
+/* 保留原图比例，在详情上方看大图；关闭后不重新装载表单或方案。 */
+.view-photo { display: block; position: relative; width: 100%; border-radius: 13px; cursor: zoom-in; }
+.view-photo > span, #photo-viewer .icon-btn {
+    display: grid; place-items: center; position: absolute; border-radius: 50%; height: 32px; width: 32px;
+    color: var(--ink); background: #fffdf9eb; border: 1px solid #fffc; box-shadow: 0 2px 8px #1c0e111a;
+}
+.view-photo > span { top: 12px; left: 12px; }
+#photo-viewer {
+    inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; overflow: hidden;
+    margin: 0; padding: 0; background: transparent; box-shadow: none; border-radius: 0; cursor: zoom-out;
+}
+#photo-viewer[open] { display: grid; place-items: center; grid-template-columns: minmax(0,1fr); }
+#photo-viewer::backdrop { background: #180f10e8; backdrop-filter: blur(12px); }
+#photo-viewer figure { display: contents; }
+#photo-viewer img {
+    max-width: calc(100% - 68px); max-height: calc(100dvh - 116px);
+    object-fit: contain; border-radius: 12px; box-shadow: 0 12px 50px #08030838;
+}
+#photo-title {
+    position: absolute; bottom: max(16px,env(safe-area-inset-bottom)); inset-inline: 16px; color: #fff9f5;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; pointer-events: none;
+    font: 560 17px/1.45 var(--serif); letter-spacing: .05em;
+}
+#photo-viewer .icon-btn {
+    right: max(20px,env(safe-area-inset-right)); top: max(14px,env(safe-area-inset-top));
+    width: 40px; height: 40px; background: #392d2dba; border-color: #ffffff5c; color: white;
+}
+#photo-viewer .icon-btn:focus-visible { outline-color: white; }
+@media (max-width:740px) {
+    .service-detail .view-photo > span { height: 26px; width: 26px; top: 6px; left: 6px; }
+    .service-detail .view-photo > span .icon { width: 14px; height: 14px; }
+    #photo-viewer img { max-width: calc(100% - 20px); border-radius: 8px; }
+}
+@media (max-height:480px) {
+    #photo-viewer img { max-width: calc(100% - 124px); max-height: calc(100dvh - 40px); }
+    #photo-title { position: absolute; clip-path: inset(50%); }
+}
+@media (hover:hover) and (pointer:fine) {
+    .view-photo:hover > span, #photo-viewer .icon-btn:hover { background: white; color: var(--wine); }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .view-photo > span { transition: transform 100ms var(--ease-out); }
+    .view-photo:active:not(:focus-visible) > span { transform: scale(.97); transition-duration: 140ms; }
+    #photo-viewer[open] { transition: opacity 180ms var(--ease-out); }
+    #photo-viewer[open] img { transition: transform 220ms var(--ease-out); }
+    @starting-style {
+        #photo-viewer[open]:not(:has(:focus-visible)) { opacity: 0; transform: none; }
+        #photo-viewer[open]:not(:has(:focus-visible)) img { transform: scale(.97); }
+    }
+}

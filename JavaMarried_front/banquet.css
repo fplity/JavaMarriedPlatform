@@ -1,0 +1,116 @@
+.seat-layout {display:grid; grid-template-columns:minmax(187px,230px) minmax(0,1fr); gap:var(--gap); align-items:start}
+.seat-rail,.seat-plan {padding:var(--suite-pad); min-width:0}
+.seat-rail p,.seat-plan p {color:var(--muted); font-size:13px; line-height:1.8; margin:6px 0 16px}
+.seat-queue {display:grid; gap:8px; max-height:520px; overflow:auto}
+.seat-guest {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 8px; padding:10px 12px; min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--cream); text-align:left; color:var(--ink); cursor:grab}
+.seat-guest span {font-size:14px; font-weight:600; overflow-wrap:anywhere}
+.seat-guest b,.seat-guest small {font-size:12px; color:var(--muted)}
+.seat-guest small {grid-column:1/-1}
+.seat-guest[aria-pressed=true] {outline:2px solid var(--wine); outline-offset:-2px}
+.seat-scroll {overflow:auto; border-radius:14px; background:var(--linen-50); border:1px solid var(--line); overscroll-behavior-inline:contain}
+.seat-floor {min-width:732px; width:100%; padding:17px 10px 14px; background:radial-gradient(#cfc1b630 .8px,transparent .9px) 0 0/15px 15px}
+.seat-stage,.seat-entry {display:flex; justify-content:center; align-items:center; margin:auto; gap:9px; font:600 14px var(--serif); letter-spacing:.12em}
+.seat-stage {width:46%; min-height:41px; border-radius:8px 8px 35px 35px; background:var(--button-bg); color:var(--cream); box-shadow:var(--button-shadow)}
+.seat-entry {color:var(--muted); padding:9px}
+.seat-entry:before,.seat-entry:after {content:""; width:75px; height:1px; background:var(--clay-300)}
+.seat-map {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px 1px; grid-auto-rows:118px; align-items:center; justify-items:center; padding:15px 0}
+.seat-place {width:115px; height:115px; display:grid; place-items:center; border-radius:50%}
+.seat-empty {width:77px; height:77px; border-radius:50%; border:1px dashed #c9bcb1; color:#937769; font-size:21px; background:#fffcf86b}
+.seat-table {width:84px; height:84px; border-radius:50%; border:1px solid #cfb49d; background:#fffaf0; display:grid; place-content:center; gap:2px; position:relative; color:#67432d; box-shadow:inset 0 0 0 4px #fffdf9,0 3px 10px #633e2412; cursor:grab}
+.seat-table strong {font:650 14px/1.35 var(--serif); max-width:67px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere}
+.seat-table small {font-size:12px; font-weight:600}
+.seat-table.filled {border-color:#abc3b2; background:#edf5ef; color:#345c4a}
+.seat-ring,.seat-ring i {position:absolute; pointer-events:none}
+.seat-ring {inset:0; display:grid; place-items:center}
+.seat-ring i {width:10px; height:10px; border:1px solid #ba9d87; border-radius:50%; background:var(--cream)}
+.seat-ring i.taken {background:var(--wine); border-color:var(--wine)}
+.filled .seat-ring i.taken {background:var(--sage); border-color:var(--sage)}
+.seat-over {outline:2px solid var(--wine); background:var(--merlot-100)}
+.seat-dragging {opacity:.45}
+.seat-roster {display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr))}
+.seat-roster .suite-chips {align-items:stretch}
+.seat-roster .seat-guest {flex:1 0 104px; max-width:100%; padding:8px 10px}
+.seat-roster .seat-guest span {font-size:13px}
+.suite-wall {background:var(--cream) url("assets/paper.svg"); text-align:center; padding:25px}
+.suite-wall h2 {font-size:29px; color:var(--deep)}
+#wall-count {font-size:19px; color:var(--wine)}
+.suite-wall blockquote {margin:9px 0; padding:16px; background:#fffcf8; font:500 18px/1.8 var(--serif); border:1px solid var(--line); border-radius:12px; overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine) {
+    .seat-guest:hover,.seat-empty:hover,.seat-table:hover {border-color:var(--wine); color:var(--deep)}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .seat-guest,.seat-table,.seat-empty {transition:opacity var(--suite-press),transform var(--suite-press)}
+    .seat-over .seat-table,.seat-empty.seat-over {transform:scale(1.05)}
+    .seat-guest:active:not(:focus-visible),.seat-table:active:not(:focus-visible) {transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce) {
+    .seat-guest,.seat-empty,.seat-table {transform:none!important; transition:none!important}
+}
+@container desk (max-width:875px) {
+    .seat-layout {grid-template-columns:minmax(0,1fr)}
+    .seat-queue {display:flex; align-items:center; flex-wrap:wrap; max-height:196px}
+    .seat-guest {min-width:110px}
+}
+@media (max-width:740px) {
+    .seat-layout {grid-template-columns:minmax(0,1fr)}
+    .seat-plan,.seat-rail {padding:14px}
+    .seat-floor {min-width:0; padding:10px 4px}
+    .seat-map {gap:4px 0; grid-auto-rows:auto; padding-block:10px}
+    .seat-place,.seat-empty {width:100%; height:auto; aspect-ratio:1; max-width:68px}
+    .seat-empty {width:78%; font-size:16px}
+    .seat-table {height:auto; aspect-ratio:1; width:91%; max-width:63px; font-size:11px; gap:0; box-shadow:none}
+    .seat-table strong {max-width:9.5vw; font:600 10px/1.2 var(--sans); -webkit-line-clamp:1}
+    .seat-table small {font-size:10px}
+    .seat-ring {display:none}
+    .seat-stage {width:65%; font-size:12px; min-height:32px}
+    .seat-scroll {max-height:61dvh; scrollbar-width:thin}
+}
+/* 窄屏优先显示可选宾客和桌面。打印、刷新保留可读名称与点击区域。 */
+@media screen and (max-width:740px) {
+    body[data-page="seating"] #suite-page {--suite-gap:12px}
+    body[data-page="seating"] #suite-page .suite-heading {padding-block:13px 8px; gap:9px}
+    body[data-page="seating"] .suite-heading .suite-actions {width:100%; gap:5px}
+    body[data-page="seating"] .suite-heading .btn {padding:5px 8px; gap:4px; flex:1 0 auto}
+    body[data-page="seating"] .suite-heading :is([data-do="refresh"],[data-do="print"],[data-do="export"]) {font-size:0; gap:0; min-width:36px; padding:6px; flex:0 0 36px}
+    body[data-page="seating"] .suite-heading :is([data-do="print"],[data-do="refresh"]) {order:2}
+    body[data-page="seating"] .suite-heading [data-do="export"] {order:1}
+    body[data-page="seating"] .suite-tabs {margin-bottom:12px}
+    body[data-page="seating"] .suite-stats {grid-template-columns:repeat(4,minmax(0,1fr)); padding:13px 2px}
+    body[data-page="seating"] .suite-stats>div {padding-inline:4px; gap:5px; text-align:center}
+    body[data-page="seating"] .suite-stats>div+div {border-inline-start:1px solid var(--line)}
+    body[data-page="seating"] .suite-stats strong {font-size:clamp(15px,4.3vw,18px)}
+    body[data-page="seating"] .suite-stats span {font-size:11px}
+    .seat-rail,.seat-plan {padding:11px 12px}
+    .seat-rail p,.seat-plan p {font-size:12px; line-height:1.5; margin:2px 0 9px}
+    .seat-rail .seat-queue .seat-guest {padding:8px 10px; gap:3px 6px; min-width:104px; flex:1 1 128px}
+    .seat-rail .seat-queue .seat-guest span {font-size:13px}
+    .seat-layout {gap:12px}
+}
+.seat-print-summary {display:none}
+@media print {
+    .seat-print-summary {display:block; margin:0 0 12px; break-after:avoid; overflow-wrap:anywhere}
+    .seat-print-summary h1 {font-size:21px; margin:0 0 4px}
+    .seat-print-summary p {margin:4px 0; font-size:13px}
+    .seat-print-summary b {color:var(--wine)}
+    .seat-rail,.seat-plan p,.seat-index span,.seat-ring {display:none}
+    .seat-layout {display:block}
+    .seat-roster {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+    .seat-scroll {overflow:visible; max-height:none; background:white}
+    .seat-floor {min-width:0; padding:8px 0; background:white}
+    .seat-map {grid-auto-rows:72px; padding:8px 0 0; gap:0}
+    .seat-empty {display:block; visibility:hidden; width:1px; height:1px}
+    .seat-place {width:100%; height:72px; break-inside:avoid}
+    .seat-table {width:64px; height:64px; box-shadow:none; background:white}
+    .seat-plan {border:0; padding:0}
+    .seat-plan .suite-head {margin-bottom:6px}
+    .seat-stage {background:white; color:var(--wine); border:1px solid var(--wine); min-height:29px; box-shadow:none}
+    .seat-entry {padding:4px}
+    .seat-index {margin:14px 0 8px; break-after:avoid}
+    .seat-index h2,.seat-plan h2 {font-size:16px}
+    .seat-roster .suite-box {margin:0; padding:8px 10px}
+    .seat-roster .suite-box>.suite-head:first-child {margin:0 0 5px}
+    .seat-roster h3 {font-size:14px}
+    .seat-roster .suite-chips {gap:6px}
+    .seat-roster .seat-guest {padding:3px 0; min-width:0; grid-template-columns:1fr auto; gap:0 5px; border:0; background:white}
+    .seat-roster .seat-guest small {font-size:11px}
+}

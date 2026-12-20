@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.PlannerMapper">
+    <!-- 两个页面同时导入清单时，按客户串行去重。单独新建仍允许同名待办。 -->
+    <select id="lockOwner" resultType="long">
+        SELECT id FROM userInfo WHERE id = #{userId} FOR UPDATE
+    </select>
+    <select id="tasks" resultType="com.xf.entity.WeddingTask">
+        SELECT id, title, dueDate, notes, done, versionNo FROM weddingTask
+        WHERE userId = #{userId} ORDER BY dueDate, id
+    </select>
+    <!-- 日程不受预约列表的分页与搜索条件影响，也不返回联系电话或需求。 -->
+    <select id="bookings" resultType="map">
+        SELECT id, merchantName AS title, CAST(eventDate AS CHAR(10)) AS daykey, status
+        FROM booking WHERE userId = #{userId} AND status IN ('待审核','已确认','已完成')
+        ORDER BY eventDate, id
+    </select>
+    <insert id="add" useGeneratedKeys="true" keyProperty="item.id">
+        INSERT INTO weddingTask(userId, title, dueDate, notes)
+        VALUES (#{owner}, #{item.title}, #{item.dueDate}, #{item.notes})
+    </insert>
+    <update id="update">
+        UPDATE weddingTask SET title = #{item.title}, dueDate = #{item.dueDate},
+            notes = #{item.notes}, versionNo = versionNo + 1
+        WHERE userId = #{owner} AND id = #{item.id} AND versionNo = #{item.versionNo}
+    </update>
+    <update id="setDone">
+        UPDATE weddingTask SET done = #{done}, versionNo = versionNo + 1
+        WHERE userId = #{owner} AND id = #{id} AND versionNo = #{version}
+    </update>
+    <delete id="delete">
+        DELETE FROM weddingTask WHERE userId = #{owner} AND id = #{id} AND versionNo = #{version}
+    </delete>
+</mapper>

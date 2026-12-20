@@ -1,0 +1,19 @@
+body {background: var(--linen-100) url("assets/paper.svg"); padding:clamp(0px,2vw,30px) 0 12px}
+main {width:min(100%,540px); margin:auto; box-shadow:0 8px 48px #4e30211a; background:var(--cream)}
+#reply {padding:28px clamp(20px,6vw,44px); text-align:center; overflow-wrap:anywhere}
+#reply h1 {font-size:25px; margin:0 0 10px}
+.guest-script {font:42px/1.5 Pinyon,serif; color:var(--wine)}
+.guest-note {color:var(--soft-ink); margin:0 0 20px}
+#reply form, fieldset {margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:0; min-width:0; border:0; text-align:left}
+.wide {grid-column:1/-1}
+#reply form button {min-height:46px}
+#reply details {text-align:left; border-block:1px solid var(--line); margin:24px 0; padding:16px 0}
+#reply summary {color:var(--deep); cursor:pointer}
+#reply details p, #reply details input {display:block; margin:12px 0; width:100%; font-size:13px}
+.guest-place {display:grid; justify-items:center; gap:10px; margin:16px 0 22px; padding:18px; background:var(--rose); border-radius:var(--radius)}
+#guest-reload {margin-bottom:14px}
+.guest-place strong {font:650 24px/1.4 var(--serif); color:var(--deep)}
+.guest-privacy {font-size:12px; line-height:1.9; color:var(--muted); margin-top:22px}
+footer {display:flex; align-items:center; justify-content:center; gap:8px; padding:0 0 30px; color:var(--muted); font:14px var(--serif)}
+footer img {width:26px}
+@media(max-width:540px){body{padding:0} #reply input, #reply textarea,#reply select {font-size:16px}}

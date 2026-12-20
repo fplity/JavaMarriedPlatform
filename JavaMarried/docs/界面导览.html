@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>界面导览 · 禧联云</title>
+<link rel="icon" href="../../JavaMarried_front/assets/mark.svg">
+<style>
+@font-face{font-family:WeddingSong;src:url("../../JavaMarried_front/assets/wedding-song.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Manrope;src:url("../../JavaMarried_front/assets/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--wine:#842e45;--line:#e6ddd5;--serif:WeddingSong,"Songti SC","Noto Serif SC",SimSun,serif;--muted:#73635d;--sheet:#fcfaf7;background:var(--sheet);color:#332727;font:14px/1.6 Manrope,"Microsoft YaHei UI","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{display:grid;grid-template-columns:clamp(208px,17vw,262px) minmax(0,1fr);height:100vh;height:100dvh;margin:0}
+button,a,select{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+aside{display:flex;flex-direction:column;min-height:0;background:#fffdfa url("../../JavaMarried_front/assets/paper.svg");border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;padding:24px 27px 20px;color:var(--wine)}
+.brand img{width:43px}
+.brand b{font:700 24px/1.25 var(--serif);letter-spacing:.13em}
+.brand small{display:block;font-size:8px;font-weight:650;letter-spacing:.24em;margin-top:3px}
+nav{flex:1;min-height:0;padding:0 15px 12px;overflow:auto;scrollbar-width:thin;scrollbar-color:#dfd3c9 transparent}
+h2{display:flex;align-items:center;gap:9px;line-height:1.5;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.08em;margin:14px 12px 8px}
+h2:after{content:"";flex:1;height:1px;background:var(--line)}
+nav button{display:flex;gap:13px;align-items:center;text-align:left;border-radius:7px;width:100%;padding:7px 12px;margin:2px 0;font-size:13px;min-height:34px}
+nav button span{font-size:11px;color:#88746b;font-variant-numeric:tabular-nums}
+nav button:hover{background:#f9eeea}
+nav button[aria-current="page"]{color:white;background:linear-gradient(110deg,#923b52,#78263c);font-weight:600;box-shadow:0 3px 8px #73233613}
+nav button[aria-current="page"] span{color:#f6dabc}
+aside p{font-size:11px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);margin:0 24px;padding:14px 0 18px}
+main{min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:19px;padding:23px clamp(26px,3.9vw,85px) 24px;background:radial-gradient(ellipse at 50% 48%,#f2e7db,transparent 65%),var(--sheet)}
+header,footer,.stepper,.links{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between}
+h1{font:700 clamp(23px,2.1vw,33px)/1.42 var(--serif);letter-spacing:.05em;margin:0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.1em;font-weight:600;margin-bottom:4px;color:var(--wine)}
+.eyebrow:before{content:"";width:20px;height:1px;background:#b89564}
+.links a,.stepper button{border:1px solid #d9cdc4;border-radius:8px;background:#fffefb;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;min-height:39px;padding:0 14px;white-space:nowrap}
+.links a:last-child{background:var(--wine);border-color:var(--wine);color:white}
+.links a:hover,.stepper button:enabled:hover{border-color:var(--wine);box-shadow:0 2px 7px #76213a14}
+#stage{display:block;min-height:0;min-width:0;width:100%;height:100%;cursor:zoom-in}
+#stage img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;margin:auto;border:1px solid #decfc5;border-radius:10px;box-shadow:0 16px 42px #60351b13,0 2px 9px #60351b09}
+footer{border-top:1px solid var(--line);padding-top:15px}
+#caption{margin:0;font-size:14px;color:#62524c;line-height:1.85;max-width:680px;text-wrap:pretty}
+.stepper{gap:13px;flex:none}
+.stepper button{width:40px;padding:0;font-size:22px}
+#counter{font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--wine);font-variant-numeric:tabular-nums}
+select{display:none}
+dialog{background:#281e21;color:white;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;padding:0;border:0;overflow:auto;overscroll-behavior:contain}
+dialog[open]{display:flex}
+dialog::backdrop{background:#281e21}
+dialog img{display:block;margin:auto;max-height:100%;max-width:100%;cursor:zoom-in;object-fit:contain}
+dialog img.enlarged{max-height:none;max-width:none;cursor:zoom-out;flex:none}
+dialog button{background:var(--wine);color:#fff;position:fixed;top:15px;right:20px;width:41px;height:41px;border-radius:50%;font-size:23px;box-shadow:0 2px 10px #301d1d32}
+@media(max-height:820px) and (min-width:801px){main{padding-block:17px;gap:14px}nav button{padding-block:5px;min-height:31px}.brand{padding-block:17px 12px}aside p{padding-block:11px}footer{padding-top:12px}#caption{font-size:13px}}
+@media(max-width:800px){
+ body{display:block;height:auto}
+ aside{display:none}
+ main{padding:18px clamp(14px,4vw,32px) max(21px,env(safe-area-inset-bottom));height:100vh;height:100dvh;grid-template-rows:auto auto minmax(100px,1fr) auto;gap:clamp(10px,2svh,18px)}
+ select{display:block;min-width:0;width:100%;height:44px;padding:0 11px;background:#fffdfb;border:1px solid #d9cdc4;border-radius:7px;font-size:16px}
+ .links{gap:6px}.links a{padding:0 9px;font-size:12px}
+ .links a:first-child{display:none}
+ .eyebrow{font-size:10px}
+ #stage{align-self:center}
+ #stage img{max-height:100%;border-radius:6px}
+ footer{flex-direction:column;align-items:stretch;gap:15px}
+ #caption{min-height:4.4em;font-size:13px}.stepper{justify-content:space-between}.stepper button{width:62px;min-height:43px}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="../../JavaMarried_front/assets/mark.svg" alt=""><div><b>禧联云</b><small>XILIAN CLOUD</small></div></div>
+  <nav aria-label="界面目录"></nav>
+  <p><a href="#59" style="color:var(--wine);font-weight:650">管理员页面管理 ↗</a><br><a href="#45" style="color:var(--wine);font-weight:650">从新版婚宴排座开始 ↗</a><br>截图使用独立测试数据。<br>左右键翻页，点图片放大。</p>
+</aside>
+<main>
+  <header>
+    <div><div class="eyebrow" id="section"></div><h1 aria-live="polite"></h1></div>
+    <div class="links"><a id="original" rel="noopener" target="_blank">查看原图 ↗</a><a id="launch" href="http://127.0.0.1:8080/login.html" rel="noopener" target="_blank" title="请先双击婚礼项目中的「打开禧联云.cmd」">打开应用 ↗</a></div>
+  </header>
+  <select aria-label="切换界面"></select>
+  <button id="stage" aria-label="放大预览"><img id="preview" alt=""></button>
+  <footer>
+    <p id="caption"></p>
+    <div class="stepper"><button id="prev" aria-label="上一张">‹</button><span id="counter"></span><button id="next" aria-label="下一张">›</button></div>
+  </footer>
+</main>
+<dialog aria-label="大图预览"><button aria-label="关闭预览">×</button><img alt="点击查看原始尺寸"></dialog>
+<script>
+const cards = [["客户筹备","筹备工作台","studio-home.jpg","从婚期倒计时开始。点月历查看当天安排，勾选待办，或从预算概览进入待付明细。"],
+["客户筹备","登录与体验","login.png","客户、商家和管理员共用登录页。普通注册和体验入口均进入客户工作台。"],
+["客户筹备","首次筹备","studio-start.jpg","先定婚期、设预算，再挑选筹备事项。还没确定婚期也能先安排待办。"],
+["客户筹备","挑选筹备清单","studio-checklist.jpg","逐项勾选并调整日期。提交后只添加尚未记录的事项，已有日期和完成状态会保留。"],
+["客户筹备","筹备日程","studio-planner.jpg","待办、付款、预约和婚期汇在同一张月历。按类型或日期筛选后，可将所有命中项导入系统日历。"],
+["客户筹备","商家资源库","interaction-catalog.jpg","在应用中左右移动鼠标，卡片会随指针轻倾。点头像可调整「卡片轻倾」。悬停在照片右下角的箭头上可预看报价，点右箭头切到「蓝调花房」，报价 21,800 元。"],
+["客户筹备","婚车租赁","catalog-cars.jpg","8 家共 24 套方案。图中已选「林荫双车」，右下箭头上方预告下一套报价。点箭头或横向拖动照片即可切换。"],
+["客户筹备","花艺布置","catalog-flowers.jpg","区分手捧、桌花、花径、悬挂装置与仪式花景，结合尺寸、桌数和场地条件选择。"],
+["客户筹备","甜品与茶歇","catalog-sweets.jpg","按份数、人数和出品时长比较蛋糕、鲜果挞、茶饮与现场冰淇淋服务。"],
+["客户筹备","特色服务","catalog-extras.jpg","「其他」包括请柬、回礼、迎宾签到、现场绘画、拍照亭、语音留言、宠物花童和婚礼香氛。"],
+["客户筹备","商家对比","studio-compare.jpg","每一列都能切换方案。同类商家会按所选总价重新计算差额，车辆数、里程与服务范围也同时更新。"],
+["客户筹备","商家详情","merchant-detail.png","点照片查看完整大图，关闭后仍保留当前方案。核对报价、明细和额外费用，再带入预约或记账。"],
+["客户筹备","首次预约","studio-first-booking.jpg","先选商家，再提交日期和联系人，最后回到「我的预约」查看审核结果。"],
+["客户筹备","确认预约方案","catalog-book.jpg","切换服务方案可保留日期、联系人和需求。确认前再核对服务范围、报价与当日档期。"],
+["客户筹备","已约服务明细","catalog-order.jpg","订单保留提交当天的名称、总价、服务内容与附加费用说明，商家后来调整报价也不影响本笔预约。"],
+["客户筹备","我的预约","studio-bookings.jpg","按状态或服务日期查找订单。入驻店铺接单且平台通过后，点详情核对商家报价并确认。收款后可逐笔查看记录。"],
+["客户筹备","个人预算","budget.png","环图按类别汇总。点图例查看对应明细，使用到期提醒找到需要处理的账目。"],
+["客户筹备","分类付款进度","payments.png","对照已付与已记金额，逐笔登记实际付款日期。导出的 CSV 包含当前筛选的所有页。"],
+["商家发布","第一项服务","seller-start.jpg","登录商家账号后进入「我的服务」。可以先在店铺资料中设置店名、业务电话与城市，再开始发布。"],
+["商家发布","选择分类与封面","seller-publish.jpg","选择服务分类，上传自己的作品图或选用内置封面。左侧预览会随标题和价格更新，确认前请核对公开的联系人和电话。"],
+["商家发布","报价与套餐","seller-plans.jpg","单一报价无需添加方案。要提供多套方案时，依次写明总价、服务规格与包含内容，第一套与上方报价同步。"],
+["商家发布","我的服务","seller-services.jpg","按上架状态、分类或名称筛选本店项目。点击卡片看详情，点编辑可修改资料或更换分类。下架前会再次确认。"],
+["商家发布","客户按店名查找","seller-public.jpg","多个项目可以来自同一家店。客户在商家资源库搜索店名，可查看这家店当前上架的各项服务。"],
+["商家发布","单一报价详情","seller-public-detail.jpg","客户能在服务详情查看作品、报价、介绍和公开的联系方式，也能收藏、对比或提交预约。"],
+["商家发布","多方案详情","seller-public-plans.jpg","客户选择一套方案后可核对所选总价。提交预约时，系统保留下单时的方案内容和价格。"],
+["平台运营","经营概览","admin-overview.png","从待处理预约直接进入审核或收款。营业额按实际收款日期统计，私人账本与平台实收相互独立。"],
+["平台运营","商家管理","admin-merchants.png","按编号精确查找并编辑商家。处理完相关预约后才能删除，已结束的订单保留当时报价。"],
+["平台运营","维护商家封面","studio-covers.jpg","88 张内置封面按类别分组，默认展开本类 8 张，也可选择其他分组或上传获授权的照片。"],
+["平台运营","编辑服务方案","catalog-plan-editor.jpg","按总价排列 1 至 3 套服务，分别编辑标题、规格与明细。第一套与商家起价同步，未添加方案时保留单一报价。"],
+["平台运营","预约管理","admin-bookings.png","核实档期后确认或拒绝申请。确认后可分次登记实收，服务日已到且款项结清后再完成订单。"],
+["平台运营","用户管理","admin-users.png","按账号、城市或状态定位用户。点击客户的预约数可查看对应订单。核实身份后可重置普通客户或商家的密码，已停用账号不会被自动启用。"],
+["平台运营","管理商家账号","seller-users.jpg","商家账号在角色栏单独标注。管理员可编辑店铺资料、重置账号密码或停用账号。停用期间，店内服务会从公开资源库隐藏。"],
+["手机操作","手机登录","studio-mobile-login.jpg","手机使用横向取景保留湖畔人物，登录和体验入口位于画面下方。"],
+["手机操作","手机工作台","studio-mobile.jpg","先看婚期和近期安排。新版点底栏「更多」打开电子喜帖、共同备婚和助手。顶部账号菜单保留收藏、对比和个人资料。"],
+["手机操作","手机日程","studio-mobile-planner.jpg","先点月历选日期，再查看下方事项。点待办名称可编辑，勾选完成后可撤销。"],
+["手机操作","手机选方案","interaction-mobile.jpg","左右滑动照片或轻点箭头切换方案。照片上会短暂显示所选档位和报价，规格与金额保留在卡片下方。点「3 套方案」查看明细。"],
+["手机操作","手机对比","catalog-pairs.jpg","两家并排查看。选了三家时，可以左右切换或横滑，按所选方案比较报价。"],
+["手机操作","手机预约","phone.png","先核对服务日期。系统检查档期后再提交，提交申请不会扣款，也不会自动写入私人账本。"],
+["手机操作","手机发布服务","seller-publish-mobile.jpg","先选图，再选分类、填写报价与公开联系方式。向下滚动可继续填写服务方案，点底部按钮确认发布。"],
+["手机操作","手机管理服务","seller-mobile.jpg","手机底栏可在「我的服务」与「商家资源库」间切换。在服务卡片上可以编辑、上下架或查看详情。"],
+["电子喜帖","四套喜帖模板","invitation-templates.jpg","客户登录后点「电子喜帖」，可从湖畔誓言、朱砂双喜、花园来信和山海之约中挑选一款。"],
+["电子喜帖","填写与预览","invitation-editor.jpg","新建时自动带入个人婚期。填入两位新人的姓名和地点即能看到喜帖。可单独导出文件，或保存到当前账号。"],
+["电子喜帖","管理我的喜帖","invitation-list.jpg","按新人姓名、地点或地址查找喜帖，预览、编辑、导出或删除。修改后需要重新发送文件。"],
+["电子喜帖","手机调整取景","invitation-mobile.jpg","上传自己的照片后，点「预览喜帖」调整取景。导出后只需分享一个 HTML 文件，亲友可以用浏览器离线打开。"]]
+cards.push(
+["共同备婚","婚宴排座","guide-seats.jpg","湖畔婚礼已有 42 人确认出席，37 人安排好了座位。把左侧两户拖入余位足够的桌，或点「自动排座」保留现有安排并补齐空位。"],
+["共同备婚","手机选桌","guide-seats-phone.jpg","点待入席家庭，选择桌号后确认。也可以点桌子查看名单、调整座次。每桌的数字表示已安排人数和容量。"],
+["共同备婚","两人的筹备清单","guide-together.jpg","在同一个婚礼空间分配待办、记录预算，或分享选中的服务与预约。使用两份独立客户账号，通过一次性邀请码配对。"],
+["共同备婚","宾客回执","guide-guests.jpg","按户查看待回复、出席和签到情况，并汇总儿童、住宿、接送需求。为每户生成单独邀请，修改或撤销时保留已登记的回执。"],
+["共同备婚","宾客手机喜帖","guide-invitation.jpg","点图片放大查看完整长页。宾客用专属链接填回执、留祝福、查桌号、在婚礼当天签到，也能分享照片。链接请私下发送。"],
+["共同备婚","婚礼当天执行单","guide-wedding-day.jpg","按时段核对负责人和交接备注。可标记开始与完成、顺移后续环节，并打印执行单或导出表格。天气由用户按城市主动查询。"],
+["共同备婚","礼金与纪念","guide-gifts.jpg","按家庭登记金额和回礼进度。还可以保存灵感、婚礼相册、合同资料和纪念日。共同记录只向空间成员开放。"],
+["交易与履约","商家接单与档期","guide-calendar.jpg","选择本店服务和月份，点日期调整当天接单上限，设为零表示休息。平台审核通过、等待客户确认的报价已占用名额。"],
+["交易与履约","按日期选优惠","guide-deals.jpg","分别核对预订期、服务日期、适用方案和满额条件。系统按具体订单选择减免最多的有效活动，提交前重新核价。"],
+["交易与履约","双向服务咨询","guide-chat.jpg","在商家详情发起咨询，从站内消息继续对话。对方回复时，正在输入的内容会保留。请勿发送密码或付款资料。"],
+["交易与履约","完成订单后的评价","guide-reviews.jpg","每笔已完成且仍关联服务的订单可评价一次，可附一张照片。店铺能回复本店评价，平台可处理不宜公开的内容。"],
+["三端助手","AI 婚礼策划师","guide-proposal.jpg","按预算和重点比较经济版、品质版、臻享版。查看增加的服务和差价，再固定或更换套餐。婚期未定时先按原价试算，确认婚期后核对活动并导入待办。"],
+["三端助手","AI 上新助手","guide-studio.jpg","整理店铺资料和报价模板，用已授权的照片生成服务草稿。在线识图前会提示发送压缩照片，发布仍受本店资料和模板授权限制。"],
+["三端助手","AI 运营助手","guide-operations.jpg","选日期查看提交订单和实收金额，核对待审核与待收款项。异常巡检列出采集范围，未覆盖的时段保留提示。管理操作仍由管理员确认。"])
+cards.push(
+["页面管理","内置页面与核心业务","pages-admin.jpg","管理员可以单独调整客户和商户的扩展功能。图中商户端已下架优惠中心，客户仍可浏览。展开底部清单可核对不能关闭的业务。"],
+["页面管理","新增嵌入网页","pages-editor.jpg","填写菜单名称和可信的 HTTPS 网址，选择可见角色与图标。先预览外站是否支持嵌入，再决定是否隐藏「新窗口打开」。"],
+["页面管理","编写站内图文","pages-article-editor.jpg","输入正文，按需加入小标题、列表和封面。可以选用现成图标，也可以上传静态 SVG。已上架的页面保存后会更新。"],
+["页面管理","上架、下架与排序","pages-custom.jpg","草稿和已下架页面仅管理员可预览。点击状态开关切换上架状态，用上下箭头调整菜单顺序。永久删除前需要先下架。"],
+["页面管理","客户阅读图文","pages-article.jpg","客户在侧栏「更多服务」看到已上架的婚礼指南和到店交通指引。两端可见的指南也会出现在商户端。"],
+["页面管理","手机管理页面","pages-mobile.jpg","管理员点手机底栏「更多」进入页面管理。可按角色或状态筛选，直接预览、编辑、排序和上下架。"])
+const el = name => document.querySelector(name)
+const nav=el('nav'), select=el('select'), lightbox=el('dialog'), photo=el('#preview')
+const no = n => String(n).padStart(2,'0')
+let selected = -1
+let group
+cards.forEach(([category,title],index)=>{
+    if (!group || group.label!==category) {
+        const h=document.createElement('h2')
+        h.textContent=category
+        nav.append(h)
+        group=document.createElement('optgroup')
+        group.label=category
+        select.append(group)
+    }
+    group.append(new Option(no(index+1)+'  '+title,index))
+    const item=document.createElement('button')
+    const num=document.createElement('span')
+    num.textContent=no(index+1)
+    item.append(num,title)
+    item.onclick=()=>show(index)
+    nav.append(item)
+})
+const entries = Array.from(nav.querySelectorAll('button'))
+function show(index){
+    if(index<0||index>=cards.length||index===selected)return
+    selected=index
+    const [category,title,path,text]=cards[index]
+    el('#section').textContent='界面导览　/　'+category
+    el('h1').textContent=title
+    document.title=title+' · 禧联云界面导览'
+    el('#caption').textContent=text
+    photo.src=path
+    photo.alt=title+'界面'
+    el('#original').href=path
+    el('#counter').textContent=no(index+1)+' / '+no(cards.length)
+    el('#prev').disabled=index===0
+    el('#next').disabled=index===cards.length-1
+    select.value=String(index)
+    entries.forEach((item,n)=>item.setAttribute('aria-current',n===index?'page':'false'))
+    entries[index].scrollIntoView({block:'nearest'})
+    if(lightbox.open) enlarge()
+    if(location.hash!=='#'+(index+1)){
+        try { history.replaceState(null,'','#'+(index+1)) }
+        catch { location.hash=String(index+1) }
+    }
+}
+function enlarge(){
+    const large=el('dialog img')
+    large.classList.remove('enlarged')
+    large.src=photo.src
+    large.alt=photo.alt
+    if(!lightbox.open) lightbox.showModal()
+    lightbox.scrollTo(0,0)
+}
+el('#prev').onclick=()=>show(selected-1)
+el('#next').onclick=()=>show(selected+1)
+select.onchange=()=>show(Number(select.value))
+el('#stage').onclick=enlarge
+el('dialog img').onclick=event=>event.target.classList.toggle('enlarged')
+el('dialog button').onclick=()=>lightbox.close()
+lightbox.onclick=event=>{if(event.target===lightbox)lightbox.close()}
+document.addEventListener('keydown',event=>{
+    if(event.target===select||event.altKey||event.ctrlKey||event.metaKey||el('dialog img').classList.contains('enlarged')&&lightbox.open)return
+    if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();show(selected+(event.key==='ArrowLeft'?-1:1))}
+})
+const browse=()=>{const n=Number(location.hash.slice(1));show(Number.isInteger(n)&&n>=1&&n<=cards.length?n-1:0)}
+window.addEventListener('hashchange',browse)
+browse()
+</script>
+</body>
+</html>

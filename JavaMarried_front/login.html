@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 · 禧联云</title>
+    <link rel="icon" href="assets/mark.svg?v=studio12">
+    <link rel="preload" href="assets/wedding-song.woff2?v=71bbe85a" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="images/atelier/vows.webp" as="image">
+    <link rel="stylesheet" href="common.css?v=integrated-2">
+    <link rel="stylesheet" href="login.css?v=studio12">
+</head>
+<body class="login-page">
+    <aside class="cover" aria-label="湖畔婚礼">
+        <div class="brand"><img src="assets/mark.svg?v=studio12" alt=""><div><b>禧联云</b><small lang="en">XILIAN CLOUD</small></div></div>
+        <div class="inscription">
+            <div lang="en">To Have &amp; To Hold</div>
+            <p>从此，岁岁年年</p>
+        </div>
+    </aside>
+    <main class="login-panel">
+        <section class="login-box">
+            <div class="eyebrow" lang="en">WEDDING PLANNER</div>
+            <h1 id="title">欢迎回来</h1>
+            <p id="intro" class="muted">登录禧联云，继续你的婚礼筹备</p>
+            <form id="auth">
+                <label class="field">账号
+                    <span class="input-wrap"><i data-icon="user-round"></i>
+                        <input name="account" placeholder="请输入账号" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+                    </span>
+                </label>
+                <label class="field" id="recovery" hidden>恢复码
+                    <span class="input-wrap"><i data-icon="key-round"></i>
+                        <input name="code" placeholder="注册或重置密码时保存的恢复码" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                    </span>
+                </label>
+                <div class="field">
+                    <div class="between"><label for="password" id="password-label">密码</label>
+                        <button type="button" class="link small" id="forgot">忘记密码？</button>
+                    </div>
+                    <span class="input-wrap"><i data-icon="lock-keyhole"></i>
+                        <input id="password" name="password" type="password" maxlength="64" autocomplete="current-password" placeholder="请输入密码" required>
+                        <button class="icon-btn" type="button" aria-label="显示密码" id="reveal"><i data-icon="eye-off"></i></button>
+                    </span>
+                </div>
+                <label class="field" id="repeat" hidden>确认密码
+                    <span class="input-wrap"><i data-icon="lock-keyhole"></i>
+                        <input name="repeat" type="password" autocomplete="new-password" maxlength="64" placeholder="请再次输入密码">
+                    </span>
+                </label>
+                <p id="form-error" class="error-text" role="alert" hidden></p>
+                <button type="submit" class="btn primary wide" id="submit">登录 <i data-icon="arrow-right"></i></button>
+                <button type="button" class="btn wide" id="demo"><i data-icon="compass" data-size="17"></i>体验示例账号</button>
+                <p class="switch"><span id="prompt">还没有账号？</span><button type="button" class="link" id="switch">立即注册</button></p>
+            </form>
+            <section id="receipt" hidden>
+                <div class="code" id="code"></div>
+                <button type="button" class="btn wide" id="copy"><i data-icon="copy"></i>复制恢复码</button>
+                <button type="button" class="btn primary wide" id="done">已保存，返回登录</button>
+            </section>
+        </section>
+        <footer><i data-icon="shield-check" data-size="15"></i>客户、商家和管理员共用登录入口</footer>
+    </main>
+    <div id="toast" hidden role="status"></div>
+    <script src="axios.js"></script>
+    <script src="common.js?v=integrated-3"></script>
+    <script src="login.js?v=preview-entry1"></script>
+</body>
+</html>

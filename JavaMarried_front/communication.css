@@ -1,0 +1,66 @@
+/* 沿用工作台的酒红、纸色及原生对话框。各入口独立显示通知、待回复会话、反馈的数量。 */
+.suite-count[data-count] {
+    min-width:19px; height:19px; padding:0 5px; border-radius:12px; text-align:center;
+    font:650 11px/19px var(--sans); color:#fff; background:#c83547; letter-spacing:0;
+    font-variant-numeric:tabular-nums; flex:none;
+}
+.top nav a .suite-count { margin-inline-start:auto }
+.top nav a[aria-current="page"] .suite-count { box-shadow:0 0 0 1px #fff9 }
+.suite-tabs .suite-count { position:static }
+.suite-directory a { position:relative }
+.suite-directory .suite-count { position:absolute; right:6px; top:6px }
+.suite-dot,#suite-more.has-unread::after { background:#d8374b }
+.msg-thread .msg-preview,.msg-feedback .msg-preview {
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere;
+}
+.msg-state { font:500 12px/1.6 var(--sans); color:var(--muted); vertical-align:middle; margin-left:6px }
+.msg-state.attention,.msg-status.pending { color:#aa2036 }
+.msg-state .suite-dot { margin-right:5px; vertical-align:1px }
+.msg-filter { flex-wrap:wrap; gap:8px }
+.msg-filter .suite-switch { flex-wrap:wrap }
+.msg-filter small,.msg-letter small,.msg-compose small { font:500 12px/1.6 var(--sans); color:var(--muted) }
+.msg-letter { min-width:0; padding:16px 18px; border-radius:12px; background:var(--paper); line-height:1.8; overflow-wrap:anywhere }
+.msg-letter p { margin-top:7px; white-space:pre-wrap; font-size:14px }
+.msg-letter.answer { background:var(--merlot-100) }
+.msg-letter.answer small { color:var(--deep) }
+.msg-dialog .dialog-head h2 { min-width:0; overflow-wrap:anywhere; font-size:18px }
+.msg-dialog .dialog-head button { flex:none }
+.msg-context { padding:12px 24px; color:var(--muted); font-size:13px; overflow-wrap:anywhere }
+.msg-log {
+    background:var(--paper); border-block:1px solid var(--line); padding:18px 24px; height:clamp(175px,40dvh,450px);
+    overflow-y:auto; overscroll-behavior:contain; overflow-anchor:none; scrollbar-width:thin;
+}
+.msg-lines { display:grid; align-content:end; gap:13px; min-height:100%; grid-template-columns:minmax(0,1fr) }
+.msg-lines .suite-bubble { min-width:0; line-height:1.7; font-size:14px; border:1px solid var(--line) }
+.msg-lines .suite-bubble p { white-space:pre-wrap; margin:3px 0 0 }
+.msg-lines .mine { border-color:transparent }
+.msg-welcome { align-self:center; display:grid; text-align:center; justify-items:center; gap:8px; font-size:13px; color:var(--muted); margin:auto }
+.msg-welcome strong,.msg-welcome svg { color:var(--wine) }
+.msg-earlier { display:block; margin:0 auto 14px; font-size:13px }
+.msg-compose { display:grid; gap:9px; padding:16px 24px 20px }
+.msg-compose label { font-size:14px; font-weight:600 }
+.msg-compose textarea { width:100%; min-height:72px; max-height:18dvh; resize:vertical; font:400 15px/1.6 var(--sans) }
+.msg-compose .between { gap:12px }
+.msg-compose .btn { flex:none; min-width:88px }
+.msg-compose .msg-latest { font-size:12px; padding:0 }
+#editor .msg-compose .error-text { margin:0 }
+@media (max-width:740px) {
+    .msg-dialog .dialog-head h2 { font-size:16px }
+    .msg-log { padding:14px; height:clamp(148px,37dvh,360px) }
+    .msg-compose { padding:14px 16px }
+    .msg-context { padding:10px 16px; font-size:12px }
+    .msg-compose textarea { font-size:16px; min-height:56px }
+    .msg-compose small { font-size:11px }
+    .suite-tabs a:has(.suite-count) { position:relative; gap:4px }
+    .suite-tabs .suite-count { min-width:8px; width:8px; height:8px; color:transparent; padding:0; overflow:hidden }
+    .msg-state { display:inline-flex; align-items:center }
+    .msg-filter .suite-switch button { padding:7px 11px }
+    .msg-thread .suite-grow,.msg-feedback .suite-grow { flex-basis:100% }
+    .msg-feedback>.btn,.msg-thread>.btn { width:100% }
+}
+@media(max-height:560px) {
+    .msg-dialog .dialog-head { position:static }
+    .msg-context { padding-block:6px }
+    .msg-log { height:36dvh; min-height:95px }
+    .msg-compose { padding-block:9px }
+}

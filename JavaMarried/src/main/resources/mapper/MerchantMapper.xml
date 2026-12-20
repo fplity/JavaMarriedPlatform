@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.MerchantMapper">
+    <!-- 管理员可管理全平台。普通客户的历史私人档案只对本人可见。 -->
+    <sql id="catalog">
+        FROM merchant m JOIN userProfile ownerProfile ON ownerProfile.userId = m.userId
+        JOIN userProfile viewer ON viewer.userId = #{userId}
+        LEFT JOIN merchantPublication pub ON pub.merchantId = m.id
+        LEFT JOIN merchantFavorite f ON f.userId = #{userId} AND f.merchantId = m.id
+        WHERE (ownerProfile.roleCode = 'ADMIN' OR m.userId = #{userId}
+            OR (ownerProfile.roleCode = 'MERCHANT' AND
+                (viewer.roleCode = 'ADMIN' OR (ownerProfile.enabled = TRUE AND pub.published = TRUE))))
+    </sql>
+    <sql id="conditions">
+        <include refid="catalog"/>
+        <choose>
+            <when test="q.ownServices">
+                AND m.userId = #{userId} AND viewer.roleCode = 'MERCHANT' AND pub.merchantId IS NOT NULL
+                <if test="q.published != null">AND pub.published = #{q.published}</if>
+            </when>
+            <otherwise>
+                AND (viewer.roleCode != 'MERCHANT' OR ownerProfile.roleCode = 'ADMIN' OR pub.published = TRUE)
+            </otherwise>
+        </choose>
+        <if test="q.category != ''">AND m.category = #{q.category}</if>
+        <if test="q.maxPrice != null">AND m.price &lt;= #{q.maxPrice}</if>
+        <if test="q.status != ''">AND m.status = #{q.status}</if>
+        <if test="q.favorite">AND f.merchantId IS NOT NULL</if>
+        <!-- 列表与总数先查档期再分页。别人的待审核申请不占用档期，也不对外展示。 -->
+        <if test="q.bookable or q.availableOn != null">
+            AND (ownerProfile.roleCode = 'ADMIN'
+                OR (ownerProfile.roleCode = 'MERCHANT' AND ownerProfile.enabled = TRUE AND pub.published = TRUE))
+            AND m.status = '已合作'
+        </if>
+        <if test="q.availableOn != null">
+            AND NOT EXISTS (SELECT 1 FROM booking mine WHERE mine.merchantId=m.id
+                AND mine.eventDate=#{q.availableOn} AND mine.userId=#{userId}
+                AND mine.status IN ('待审核','已确认','已完成'))
+            AND (SELECT COUNT(*) FROM booking b LEFT JOIN fulfillment flow ON flow.booking_id=b.id
+                 WHERE b.merchantId=m.id AND b.eventDate=#{q.availableOn}
+                   AND (b.status IN ('已确认','已完成') OR (b.status='待审核' AND flow.step_code='CUSTOMER')))
+              &lt; COALESCE((SELECT c.capacity FROM service_calendar c
+                 WHERE c.merchant_id=m.id AND c.served_on=#{q.availableOn}),1)
+        </if>
+        <choose>
+            <when test="q.exactId != null">AND m.id = #{q.exactId}</when>
+            <when test="q.keyword != ''">
+                AND (LOCATE(LOWER(#{q.keyword}), LOWER(m.name)) > 0
+                    OR (ownerProfile.roleCode = 'MERCHANT' AND LOCATE(LOWER(#{q.keyword}),LOWER(ownerProfile.displayName)) > 0)
+                    OR LOCATE(#{q.keyword}, m.category) > 0
+                    OR LOCATE(LOWER(#{q.keyword}), LOWER(m.contact)) > 0
+                    OR LOCATE(#{q.keyword}, m.phone) > 0
+                    OR LOCATE(LOWER(#{q.keyword}), LOWER(m.address)) > 0
+                    <if test="q.searchPlans">
+                    OR EXISTS (SELECT 1 FROM merchantPlan s WHERE s.merchantId=m.id
+                        <if test="q.maxPrice != null">AND m.price+s.extra &lt;= #{q.maxPrice}</if>
+                        AND (LOCATE(LOWER(#{q.keyword}),LOWER(s.title)) > 0
+                          OR LOCATE(LOWER(#{q.keyword}),LOWER(s.summary)) > 0
+                          OR LOCATE(LOWER(#{q.keyword}),LOWER(s.details)) > 0))
+                    </if>
+                    OR CAST(m.id AS CHAR(20)) = #{q.keyword})
+            </when>
+        </choose>
+    </sql>
+    <sql id="columns">
+        m.id, m.name, m.category, m.price, m.status, m.contact, m.phone, m.address, m.notes,
+        CASE WHEN f.merchantId IS NOT NULL THEN TRUE ELSE FALSE END AS favorite,
+        CASE WHEN ownerProfile.roleCode IN ('ADMIN','MERCHANT') THEN TRUE ELSE FALSE END AS platform,
+        CASE WHEN ownerProfile.roleCode = 'MERCHANT' THEN ownerProfile.displayName END AS shopName,
+        CASE WHEN ownerProfile.roleCode = 'MERCHANT' THEN ownerProfile.enabled END AS sellerEnabled,
+        pub.published, pub.versionNo,
+        CASE WHEN LEFT(m.image, 5) = 'data:' THEN 'custom' ELSE m.image END AS image
+    </sql>
+    <select id="count" resultType="int">
+        SELECT COUNT(*) <include refid="conditions"/>
+    </select>
+    <select id="getAll" resultType="com.xf.entity.Merchant">
+        SELECT <include refid="columns"/> <include refid="conditions"/>
+        <choose>
+            <when test="q.sort == 'priceAsc'">ORDER BY m.price ASC, m.id DESC</when>
+            <when test="q.sort == 'priceDesc'">ORDER BY m.price DESC, m.id DESC</when>
+            <otherwise>ORDER BY m.id DESC</otherwise>
+        </choose>
+        <if test="q.page != null">LIMIT #{q.pageSize} OFFSET #{q.offset}</if>
+    </select>
+    <select id="getOptions" resultType="map">
+        SELECT m.id, m.name, m.category, m.price <include refid="catalog"/>
+        AND (viewer.roleCode != 'MERCHANT' OR ownerProfile.roleCode = 'ADMIN' OR pub.published = TRUE)
+        ORDER BY m.id DESC
+    </select>
+    <select id="getById" resultType="com.xf.entity.Merchant">
+        SELECT <include refid="columns"/> <include refid="catalog"/> AND m.id = #{id}
+    </select>
+    <select id="getImage" resultType="string">
+        SELECT m.image <include refid="catalog"/> AND m.id = #{id}
+    </select>
+    <select id="lockPlatform" resultType="com.xf.entity.Merchant">
+        SELECT m.id, m.userId, m.name, m.category, m.price, m.status, m.notes,
+               pub.published, pub.versionNo, p.enabled AS sellerEnabled
+        FROM merchant m JOIN userProfile p ON p.userId=m.userId
+        LEFT JOIN merchantPublication pub ON pub.merchantId=m.id
+        WHERE m.id = #{id} AND (p.roleCode='ADMIN' OR (p.roleCode='MERCHANT' AND pub.merchantId IS NOT NULL))
+        FOR UPDATE
+    </select>
+    <select id="activeBookings" resultType="int">
+        SELECT COUNT(*) FROM booking WHERE merchantId=#{id} AND status IN ('待审核','已确认')
+    </select>
+    <select id="lockOwner" resultType="long">
+        SELECT id FROM userInfo WHERE id=#{userId} FOR UPDATE
+    </select>
+    <select id="installed" resultType="string">
+        SELECT edition FROM catalogEdition WHERE edition=#{edition} FOR UPDATE
+    </select>
+    <insert id="markInstalled">
+        INSERT INTO catalogEdition(edition) VALUES(#{edition})
+    </insert>
+    <!-- 仅接管平台内置方案。客户私人档案、管理员手工录入和其他店铺不变。 -->
+    <update id="transferCatalog">
+        UPDATE merchant SET userId=#{shopId}
+        WHERE userId IN (SELECT userId FROM userProfile WHERE roleCode='ADMIN')
+          AND id IN (SELECT merchantId FROM merchantPlan WHERE samplePlan=TRUE)
+    </update>
+    <insert id="publishCatalog">
+        INSERT INTO merchantPublication(merchantId)
+        SELECT m.id FROM merchant m LEFT JOIN merchantPublication pub ON pub.merchantId=m.id
+        WHERE m.userId=#{shopId} AND pub.merchantId IS NULL
+          AND m.id IN (SELECT merchantId FROM merchantPlan WHERE samplePlan=TRUE)
+    </insert>
+    <select id="originalPlatformSample" resultType="long">
+        SELECT id FROM merchant WHERE userId=#{userId} AND name=#{name} AND category=#{category}
+          AND image=#{image} AND price=#{price} AND address=#{address} AND notes=#{notes}
+          AND contact='' AND phone='' ORDER BY id LIMIT 1
+    </select>
+    <select id="hasPlatformName" resultType="int">
+        SELECT COUNT(*) FROM merchant m JOIN userProfile p ON m.userId=p.userId
+        WHERE p.roleCode='ADMIN' AND m.name=#{name}
+    </select>
+    <!-- 只查询经过权限筛选的本页商家，避免每张卡片单独查询。 -->
+    <select id="plans" resultType="com.xf.entity.ServicePlan">
+        SELECT s.merchantId,s.planNo,s.title,s.summary,s.details,s.samplePlan AS `sample`,s.revision,
+               m.price+s.extra AS price
+        FROM merchantPlan s JOIN merchant m ON s.merchantId=m.id
+        WHERE s.merchantId IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+        ORDER BY s.merchantId,s.planNo
+    </select>
+    <insert id="addPlans">
+        INSERT INTO merchantPlan(merchantId,planNo,title,summary,details,extra,samplePlan,revision) VALUES
+        <foreach collection="plans" item="p" separator=",">
+            (#{id},#{p.planNo},#{p.title},#{p.summary},#{p.details},#{p.price} - #{price},#{p.sample},#{p.revision})
+        </foreach>
+    </insert>
+    <delete id="removePlans">
+        DELETE FROM merchantPlan WHERE merchantId=#{merchantId}
+    </delete>
+    <!-- 仅匹配共享体验账号中内容完整、未改动的内置样例。不会共享客户或自定义商家。 -->
+    <select id="originalSample" resultType="long">
+        SELECT m.id FROM merchant m JOIN userInfo u ON m.userId=u.id
+        WHERE u.account='体验账号' AND m.name=#{name} AND m.image=#{image} AND m.category=#{category}
+          AND m.price=#{price} AND m.status=#{status} AND m.address=#{address}
+          AND m.notes=#{notes} AND m.contact='' AND m.phone='' ORDER BY m.id LIMIT 1
+    </select>
+    <update id="transferSample">
+        UPDATE merchant SET userId=#{owner}, favorite=FALSE WHERE id=#{id}
+          AND userId IN (SELECT id FROM userInfo WHERE account='体验账号')
+    </update>
+    <select id="publicSample" resultType="long">
+        SELECT m.id FROM merchant m JOIN userProfile p ON m.userId=p.userId
+        JOIN userInfo u ON u.id=m.userId
+        LEFT JOIN merchantPublication pub ON pub.merchantId=m.id
+        WHERE (p.roleCode='ADMIN' OR (p.roleCode='MERCHANT' AND u.account='ls' AND p.enabled=TRUE AND pub.published=TRUE))
+          AND m.name=#{name} AND m.image=#{image} ORDER BY m.id LIMIT 1
+    </select>
+    <insert id="add" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO merchant (userId, name, category, price, image, status, contact, phone, address, notes, favorite)
+        VALUES (#{userId}, #{name}, #{category}, #{price}, #{image}, #{status}, #{contact}, #{phone}, #{address}, #{notes}, FALSE)
+    </insert>
+    <insert id="addPublication">
+        INSERT INTO merchantPublication(merchantId) VALUES(#{merchantId})
+    </insert>
+    <update id="updatePublication">
+        UPDATE merchantPublication SET versionNo=versionNo+1
+        <if test="published != null">, published=#{published}</if>
+        WHERE merchantId=#{id} AND versionNo=#{version}
+    </update>
+    <update id="update">
+        UPDATE merchant SET name = #{name}, category = #{category}, price = #{price},
+        <if test="image != 'custom'">image = #{image},</if>
+        status = #{status}, contact = #{contact}, phone = #{phone}, address = #{address}, notes = #{notes}
+        WHERE userId = #{userId} AND id = #{id}
+    </update>
+    <delete id="delete">
+        DELETE FROM merchant WHERE userId = #{userId} AND id = #{id}
+    </delete>
+    <insert id="addFavorite">
+        INSERT INTO merchantFavorite (userId,merchantId) VALUES (#{userId},#{id})
+    </insert>
+    <delete id="removeFavorite">
+        DELETE FROM merchantFavorite WHERE userId=#{userId} AND merchantId=#{id}
+    </delete>
+</mapper>

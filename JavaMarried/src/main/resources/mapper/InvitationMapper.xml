@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.InvitationMapper">
+    <sql id="owned">
+        WHERE userId = #{owner}
+        <if test="keyword != ''">
+            AND (LOCATE(LOWER(#{keyword}), LOWER(partnerOne)) &gt; 0
+              OR LOCATE(LOWER(#{keyword}), LOWER(partnerTwo)) &gt; 0
+              OR LOCATE(LOWER(#{keyword}), LOWER(venue)) &gt; 0
+              OR LOCATE(LOWER(#{keyword}), LOWER(address)) &gt; 0)
+        </if>
+    </sql>
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM weddingInvitation <include refid="owned"/>
+    </select>
+    <select id="list" resultType="com.xf.entity.Invitation">
+        SELECT id, partnerOne, partnerTwo, weddingDate, startTime, venue, address,
+               message, templateId, photo, photoPosition, versionNo
+        FROM weddingInvitation <include refid="owned"/>
+        ORDER BY updatedAt DESC, id DESC LIMIT #{limit} OFFSET #{offset}
+    </select>
+    <insert id="add" useGeneratedKeys="true" keyProperty="item.id">
+        INSERT INTO weddingInvitation(userId, partnerOne, partnerTwo, weddingDate, startTime,
+            venue, address, message, templateId, photo, photoPosition)
+        VALUES (#{owner}, #{item.partnerOne}, #{item.partnerTwo}, #{item.weddingDate}, #{item.startTime},
+            #{item.venue}, #{item.address}, #{item.message}, #{item.templateId}, #{item.photo}, #{item.photoPosition})
+    </insert>
+    <update id="update">
+        UPDATE weddingInvitation SET partnerOne = #{item.partnerOne}, partnerTwo = #{item.partnerTwo},
+            weddingDate = #{item.weddingDate}, startTime = #{item.startTime}, venue = #{item.venue},
+            address = #{item.address}, message = #{item.message}, templateId = #{item.templateId},
+            photo = #{item.photo}, photoPosition = #{item.photoPosition},
+            versionNo = versionNo + 1, updatedAt = CURRENT_TIMESTAMP
+        WHERE id = #{item.id} AND userId = #{owner} AND versionNo = #{item.versionNo}
+    </update>
+    <delete id="delete">
+        DELETE FROM weddingInvitation WHERE id = #{id} AND userId = #{owner} AND versionNo = #{version}
+    </delete>
+</mapper>

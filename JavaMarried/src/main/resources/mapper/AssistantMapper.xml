@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.AssistantMapper">
+    <select id="item" resultType="map">
+        SELECT itemKey AS itemkey, kind, title, payload, cover, linkedId AS linkedid, revision,
+               fingerprint, changedAt AS changedat FROM assistantItem
+        WHERE ownerId=#{owner} AND itemKey=#{key}
+        <if test="lock">FOR UPDATE</if>
+    </select>
+    <select id="recentImages" resultType="map">
+        SELECT a.linkedId AS linkedid, a.payload FROM assistantItem a JOIN merchant m ON m.id=a.linkedId
+        WHERE a.ownerId=#{owner} AND a.kind='PUBLISHED' AND m.userId=#{owner}
+        ORDER BY a.changedAt DESC LIMIT 200
+    </select>
+    <select id="recent" resultType="map">
+        SELECT itemKey AS itemkey, title, revision, linkedId AS linkedid, changedAt AS changedat
+        FROM assistantItem WHERE ownerId=#{owner} AND kind=#{kind}
+        ORDER BY changedAt DESC,itemKey DESC LIMIT 20
+    </select>
+    <insert id="insertItem">
+        INSERT INTO assistantItem(ownerId,itemKey,kind,title,payload,cover,fingerprint,linkedId)
+        VALUES(#{owner},#{key},#{kind},#{title},#{payload},#{cover},#{fingerprint},#{linkedid})
+    </insert>
+    <update id="updateItem">
+        UPDATE assistantItem SET kind=#{kind}, title=#{title}, payload=#{payload}, linkedId=#{linkedid},
+            revision=revision+1, changedAt=CURRENT_TIMESTAMP
+            <if test="clearCover">,cover=NULL</if>
+        WHERE ownerId=#{owner} AND itemKey=#{key} AND revision=#{revision}
+    </update>
+    <delete id="deleteItem">
+        DELETE FROM assistantItem WHERE ownerId=#{owner} AND itemKey=#{key} AND kind=#{kind}
+    </delete>
+    <delete id="expireDrafts">
+        DELETE FROM assistantItem WHERE ownerId=#{owner} AND kind='DRAFT' AND changedAt &lt; #{cutoff}
+    </delete>
+    <select id="similar" resultType="long">
+        SELECT a.linkedId FROM assistantItem a JOIN merchant m ON a.linkedId=m.id
+        WHERE a.ownerId=#{owner} AND a.fingerprint=#{fingerprint} AND a.kind='PUBLISHED' AND m.userId=#{owner}
+        ORDER BY a.changedAt DESC LIMIT 1
+    </select>
+    <select id="personalOrders" resultType="com.xf.entity.Booking">
+        SELECT b.id,b.merchantId,b.merchantName,b.category,b.eventDate,b.status,b.price,b.received,
+               bp.title AS planTitle,bp.summary AS planSummary,bp.details AS planDetails
+        FROM booking b LEFT JOIN bookingPlan bp ON bp.bookingId=b.id
+        WHERE b.userId=#{owner} AND b.status IN ('待审核','已确认','已完成') ORDER BY b.eventDate,b.id
+    </select>
+    <select id="offers" resultType="com.xf.entity.Promotion">
+        SELECT a.*,m.name,m.category,s.title,
+           CASE WHEN LEFT(m.image,5)='data:' THEN 'custom' ELSE m.image END AS image,
+           CASE WHEN pub.published=TRUE AND seller.enabled=TRUE AND m.status='已合作'
+                AND a.serviceVersion=pub.versionNo
+                AND ((a.planNo=0 AND a.originalPrice=m.price AND NOT EXISTS
+                      (SELECT 1 FROM merchantPlan mplan WHERE mplan.merchantId=m.id))
+                  OR (a.planNo>0 AND a.planRevision=s.revision AND a.originalPrice=m.price+s.extra))
+           THEN TRUE ELSE FALSE END AS `current`
+        FROM servicePromotion a JOIN merchant m ON m.id=a.merchantId
+        JOIN userProfile seller ON seller.userId=m.userId AND seller.roleCode='MERCHANT'
+        JOIN merchantPublication pub ON pub.merchantId=m.id
+        LEFT JOIN merchantPlan s ON s.merchantId=m.id AND s.planNo=a.planNo
+        WHERE a.active=TRUE
+        <if test="shop != null">AND m.userId=#{shop}</if>
+        <if test="service != null">AND a.merchantId=#{service}</if>
+        ORDER BY a.orderEnd,a.promotionId
+    </select>
+    <insert id="insertOffer">
+        INSERT INTO servicePromotion(promotionId,merchantId,planNo,planRevision,serviceVersion,originalPrice,
+             discount,orderStart,orderEnd,eventStart,eventEnd,exclusions)
+        VALUES(#{promotionId},#{merchantId},#{planNo},#{planRevision},#{serviceVersion},#{originalPrice},
+             #{discount},#{orderStart},#{orderEnd},#{eventStart},#{eventEnd},#{exclusions})
+    </insert>
+    <update id="disableOffer">
+        UPDATE servicePromotion SET active=FALSE WHERE promotionId=#{id} AND merchantId=#{service} AND active=TRUE
+    </update>
+    <insert id="savePrice">
+        INSERT INTO bookingPromotion(bookingId,promotionId,originalPrice,discount,ruleText)
+        VALUES(#{orderId},#{p.promotionId},#{p.originalPrice},#{p.discount},#{rule})
+    </insert>
+    <select id="submitted" resultType="int">
+        SELECT COUNT(*) FROM booking WHERE createdAt >= #{start} AND createdAt &lt; #{end}
+    </select>
+    <select id="receipts" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount),0) FROM bookingPayment WHERE paidOn >= #{start} AND paidOn &lt; #{end}
+    </select>
+    <select id="breakdown" resultType="map">
+        SELECT category, status, COUNT(*) AS total FROM booking
+        WHERE createdAt >= #{start} AND createdAt &lt; #{end}
+        GROUP BY category,status ORDER BY total DESC,category,status
+    </select>
+    <select id="attention" resultType="map">
+        SELECT b.id,b.merchantId AS serviceid,b.merchantName AS title,b.eventDate AS daykey,
+               b.status,b.price-b.received AS balance,COALESCE(c.capacity,1) AS capacity,
+               (SELECT COUNT(*) FROM booking x LEFT JOIN fulfillment fx ON fx.booking_id=x.id
+                WHERE x.merchantId=b.merchantId AND x.eventDate=b.eventDate AND
+                (x.status IN ('已确认','已完成') OR (x.status='待审核' AND fx.step_code='CUSTOMER'))) AS reserved
+        FROM booking b LEFT JOIN fulfillment f ON f.booking_id=b.id
+        LEFT JOIN service_calendar c ON c.merchant_id=b.merchantId AND c.served_on=b.eventDate
+        WHERE (b.status='待审核' AND (f.step_code IS NULL OR f.step_code='ADMIN'))
+           OR (b.status='已确认' AND b.price>b.received)
+        ORDER BY b.eventDate,b.id
+    </select>
+    <insert id="event">
+        INSERT INTO assistantEvent(eventKey,intentKey,eventTime,routeName,eventType)
+        VALUES(#{eventkey},#{intentkey},#{timekey},#{route},#{kind})
+    </insert>
+    <insert id="openRun">
+        INSERT INTO assistantCoverage(runKey,startedAt,coveredTo) VALUES(#{key},#{start},#{start})
+    </insert>
+    <update id="heartbeat">
+        UPDATE assistantCoverage SET coveredTo=#{end} WHERE runKey=#{key}
+    </update>
+    <delete id="purgeEvents">DELETE FROM assistantEvent WHERE eventTime &lt; #{cutoff}</delete>
+    <delete id="purgeCoverage">DELETE FROM assistantCoverage WHERE coveredTo &lt; #{cutoff}</delete>
+    <select id="events" resultType="map">
+        SELECT eventKey AS eventkey,intentKey AS intentkey,eventTime AS timekey,routeName AS route,eventType AS kind
+        FROM assistantEvent WHERE eventTime>=#{start} AND eventTime &lt; #{end} ORDER BY eventTime,eventKey LIMIT 5001
+    </select>
+    <select id="coverage" resultType="map">
+        SELECT startedAt AS beginat, coveredTo AS endat FROM assistantCoverage
+        WHERE coveredTo>=#{start} AND startedAt &lt; #{end} ORDER BY startedAt
+    </select>
+</mapper>

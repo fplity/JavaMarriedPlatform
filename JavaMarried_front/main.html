@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>婚礼工作台 · 禧联云</title>
+    <link rel="icon" href="assets/mark.svg?v=studio12">
+    <link rel="preload" href="assets/wedding-song.woff2?v=71bbe85a" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="common.css?v=integrated-2">
+    <link rel="stylesheet" href="main.css?v=studio13">
+    <link rel="stylesheet" href="budget.css?v=studio12">
+    <link rel="stylesheet" href="platform.css?v=studio14">
+    <link rel="stylesheet" href="studio.css?v=studio12">
+    <link rel="stylesheet" href="planner.css?v=suite2">
+    <link rel="stylesheet" href="catalog.css?v=integrated-1">
+    <link rel="stylesheet" href="seller.css?v=shop1">
+    <link rel="stylesheet" href="card-feedback.css?v=tilt-2">
+    <link rel="stylesheet" href="invitation-paper.css?v=letter1">
+    <link rel="stylesheet" href="invitation.css?v=letter2">
+    <link rel="stylesheet" href="assistant.css?v=quality-698490668c">
+    <link rel="stylesheet" href="suite.css?v=suite3">
+    <link rel="stylesheet" href="banquet.css?v=suite2">
+    <link rel="stylesheet" href="pages.css?v=pages-22caded608">
+    <link rel="stylesheet" href="communication.css?v=messages-0d6442fd4e">
+</head>
+<body>
+<a class="skip" href="#page-content">跳到主要内容</a>
+<header class="top">
+    <div class="shell">
+        <a href="#home" class="brand" aria-label="禧联云首页"><img src="assets/mark.svg?v=studio12" alt=""><div><b>禧联云</b><small lang="en">XILIAN CLOUD</small></div><span id="role-badge" hidden>管理端</span></a>
+        <nav aria-label="主导航" hidden>
+            <span class="nav-group" id="nav-heading">婚礼筹备</span>
+            <a href="#home" id="home-tab" hidden><i data-icon="layout-grid" data-size="19"></i><span>筹备工作台</span></a>
+            <a href="#overview" id="overview-tab" hidden><i data-icon="chart-no-axes-combined" data-size="20"></i><span>经营概览</span></a>
+            <a href="#services" id="services-tab" hidden><i data-icon="layers" data-size="19"></i><span>我的服务</span></a>
+            <a href="#planner" id="planner-tab" hidden><i data-icon="calendar-days" data-size="19"></i><span>筹备日程</span></a>
+            <a href="#invitations" id="invitation-tab" hidden><i data-icon="wedding-letter" data-size="20"></i><span>电子喜帖</span></a>
+            <a href="#merchants" id="vendor-tab"><i data-icon="store" data-size="19"></i><span>商家资源库</span></a>
+            <a href="#bookings" id="booking-tab"><i data-icon="book-heart" data-size="19"></i><span>我的预约</span></a>
+            <a href="#budget" id="budget-tab" hidden><i data-icon="wallet" data-size="19"></i><span>婚礼预算</span></a>
+            <a href="#users" id="users-tab" hidden><i data-icon="contact" data-size="19"></i><span>用户管理</span></a>
+            <a href="#pages" id="pages-tab" hidden><i data-icon="sliders-horizontal" data-size="19"></i><span>页面管理</span></a>
+            <a href="#assistant" id="assistant-tab" hidden><i data-icon="sparkles" data-size="20"></i><span>AI 助手</span></a>
+            <div id="suite-nav"></div>
+            <div id="page-nav" hidden></div>
+            <button type="button" id="suite-more" class="nav-link" aria-label="更多功能"><i data-icon="layout-grid" data-size="19"></i><span>更多</span></button>
+            <div id="nav-tools" hidden>
+                <span class="nav-group">选商家</span>
+                <button id="saved-link" class="nav-link"><i data-icon="heart" data-size="19"></i>我的收藏</button>
+                <button id="compare-link" class="nav-link"><i data-icon="compare" data-size="19"></i>商家对比<span class="tiny-count" hidden></span></button>
+            </div>
+        </nav>
+        <div class="nav-illustration" aria-hidden="true"></div>
+        <details id="account-menu" hidden>
+            <summary class="row"><span id="avatar"></span><span class="identity"><span id="account"></span><small id="account-role"></small></span><i data-icon="chevron-down" data-size="15"></i></summary>
+            <div class="popover">
+                <div id="account-info"></div>
+                <button class="row" id="mobile-favorites"><i data-icon="heart" data-size="16"></i>我的收藏</button>
+                <button class="row" id="mobile-compare"><i data-icon="compare" data-size="16"></i>商家对比</button>
+                <button class="row" id="my-profile"><i data-icon="user-round" data-size="16"></i><span>个人资料</span></button>
+                <label class="row tilt-setting" title="只调整此浏览器中图片卡片的鼠标悬停效果">
+                    <i data-icon="layers" data-size="16"></i><span>卡片轻倾</span>
+                    <select id="card-tilt-mode" aria-label="卡片轻倾">
+                        <option value="system">跟随系统</option>
+                        <option value="on">开启</option>
+                        <option value="off">关闭</option>
+                    </select>
+                </label>
+                <label class="row ai-shine-setting" title="只调整等待 AI 回复时的文字扫光">
+                    <i data-icon="sparkles" data-size="16"></i><span>AI 扫光</span>
+                    <select id="ai-shine-mode" aria-label="AI 扫光">
+                        <option value="system">跟随系统</option>
+                        <option value="on">开启</option>
+                        <option value="off">关闭</option>
+                    </select>
+                </label>
+                <button class="row" id="change-password"><i data-icon="key-round" data-size="16"></i>修改密码</button>
+                <button class="row" id="logout"><i data-icon="log-out" data-size="16"></i>退出系统</button>
+            </div>
+        </details>
+    </div>
+</header>
+<main class="shell" id="page-content" tabindex="-1">
+    <div class="suite-strip" id="page-menu-note" role="status" hidden>
+        页面设置暂时无法读取，核心业务仍可使用。连接恢复后将自动更新菜单。
+    </div>
+    <div class="suite-strip" id="suite-legacy" hidden>
+        <span>当前连接的是旧版服务。共同备婚、接单与智能助手需要新版服务。</span>
+        <a class="link" href="http://127.0.0.1:18086/login.html" target="_blank" rel="noopener noreferrer" hidden>打开新版体验（独立数据） →</a>
+    </div>
+    <div id="loading" class="blank" role="status">正在读取婚礼资料…</div>
+    <section id="home" hidden>
+        <div class="page-heading home-heading">
+            <div class="row"><h1>筹备工作台</h1><time class="today-label"></time></div>
+            <div class="row home-actions">
+                <button class="icon-btn reminder-button" id="reminders" aria-label="近期提醒" title="近期提醒"><i data-icon="bell" data-size="20"></i></button>
+                <details class="quick-menu">
+                    <summary class="btn primary"><i data-icon="plus" data-size="18"></i>快速添加<i data-icon="chevron-down" data-size="14"></i></summary>
+                    <div class="popover">
+                        <button class="row" data-plan="add-task"><i data-icon="tasks"></i>新增待办</button>
+                        <button class="row" data-plan="checklist"><i data-icon="calendar-check"></i>按清单添加</button>
+                        <button class="row" id="quick-invitation"><i data-icon="wedding-letter"></i>制作喜帖</button>
+                        <button class="row" data-plan="add-bill"><i data-icon="receipt-text"></i>新增支出</button>
+                        <button class="row" data-plan="find-vendor"><i data-icon="calendar-plus"></i>预约商家</button>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="suite-home" aria-label="婚礼工具">
+            <a href="#together"><i data-icon="ring-pair"></i>共同备婚</a>
+            <a href="#guests"><i data-icon="contact"></i>宾客回执</a>
+            <a href="#seating"><i data-icon="table-2"></i>婚宴排座</a>
+            <a href="#estimate"><i data-icon="sparkles"></i>婚礼试算</a>
+        </div>
+        <div class="home-grid">
+            <section id="countdown" class="wedding-card" aria-label="婚礼日期"></section>
+            <section class="panel home-finance" id="home-finance" aria-label="婚礼预算"></section>
+            <section class="panel home-events" id="home-events" aria-label="近期安排"></section>
+            <section class="panel month-card" id="home-calendar" aria-label="筹备日历"></section>
+        </div>
+        <section id="curation" hidden></section>
+    </section>
+    <section id="planner" hidden>
+        <div class="page-heading">
+            <div class="row"><h1>筹备日程</h1><time class="today-label"></time></div>
+            <div class="row actions">
+                <button class="btn export-action" data-plan="export" aria-label="导出日历"><i data-icon="download" data-size="16"></i><span>导出日历</span></button>
+                <button class="btn primary" data-plan="add-task"><i data-icon="plus" data-size="18"></i>新增待办</button>
+            </div>
+        </div>
+        <div class="agenda-grid">
+            <section class="panel agenda-list">
+                <div class="between agenda-tools">
+                    <div class="row" id="agenda-scopes" role="group" aria-label="日程进度">
+                        <button data-progress="open">未完成</button><button data-progress="done">已完成</button><button data-progress="all">全部日程</button>
+                    </div>
+                    <select id="agenda-type" aria-label="日程类型"><option value="">全部类型</option><option value="task">个人待办</option><option value="bill">付款计划</option><option value="order">商家预约</option><option value="wedding">婚礼当天</option></select>
+                </div>
+                <div id="agenda-selected" hidden></div>
+                <div id="agenda-rows" aria-live="polite"></div>
+                <div class="between pager" id="agenda-pager" hidden></div>
+            </section>
+            <aside class="agenda-side">
+                <section class="panel month-card" id="planner-calendar" aria-label="选择日程日期"></section>
+                <section class="panel task-overview" id="task-overview"></section>
+            </aside>
+        </div>
+    </section>
+    <section id="invitations" hidden>
+        <div class="page-heading">
+            <div class="row"><h1>电子喜帖</h1></div>
+            <button class="btn primary" id="invitation-new"><i data-icon="plus" data-size="18"></i>新建喜帖</button>
+        </div>
+        <div class="suite-strip"><span>选好喜帖后，可以为每户宾客生成专属邀请链接与二维码。</span><a href="#guests" class="link">前往宾客管理 →</a></div>
+        <p class="inv-demo" hidden>体验账号由多人共用，请使用虚构信息和示例图片。</p>
+        <section id="invitation-library" aria-labelledby="invitation-mine" hidden>
+            <div class="between inv-section-head">
+                <div class="row"><h2 id="invitation-mine">我的喜帖</h2><span id="invitation-count" class="count"></span></div>
+                <form id="invitation-search" class="input-wrap" role="search">
+                    <i data-icon="search" data-size="17"></i>
+                    <input id="invitation-keyword" maxlength="100" aria-label="搜索新人姓名或地点" placeholder="搜索新人姓名或地点" autocomplete="off">
+                    <button type="button" class="icon-btn" id="invitation-clear" aria-label="清空搜索" hidden><i data-icon="x" data-size="15"></i></button>
+                </form>
+            </div>
+            <div id="invitation-items" aria-live="polite"></div>
+            <div id="invitation-pager" class="between pager" hidden></div>
+        </section>
+        <section aria-labelledby="invitation-templates" class="inv-gallery">
+            <div class="inv-section-head">
+                <h2 id="invitation-templates">挑选喜帖模板</h2>
+                <p class="muted">填好两位新人的姓名、婚期和地点，即可导出一份能离线打开的 HTML 喜帖。</p>
+            </div>
+            <div id="invitation-choices"></div>
+        </section>
+    </section>
+    <section id="overview" hidden></section>
+    <section id="pages" hidden aria-label="页面管理"></section>
+    <section id="custom-page" hidden></section>
+    <section id="services" hidden>
+        <div class="page-heading">
+            <div class="row"><h1>我的服务</h1><span id="shop-count" class="count"></span></div>
+            <div class="row">
+                <button class="btn" id="shop-profile" title="店铺资料"><i data-icon="store" data-size="16"></i>店铺资料</button>
+                <button class="btn primary" id="shop-add" hidden><i data-icon="plus" data-size="18"></i>发布服务</button>
+            </div>
+        </div>
+        <div class="shop-tools between" hidden>
+            <div class="row" id="shop-scopes" role="group" aria-label="上架状态">
+                <button data-live="">全部</button><button data-live="true">已上架</button><button data-live="false">已下架</button>
+            </div>
+            <div class="row shop-filters">
+                <select id="shop-category" aria-label="服务分类"><option value="">全部分类</option></select>
+                <form class="input-wrap" id="shop-search" role="search">
+                    <i data-icon="search" data-size="17"></i>
+                    <input id="shop-keyword" maxlength="100" placeholder="搜索服务、方案或 #编号" aria-label="搜索我的服务" autocomplete="off">
+                    <button type="button" id="shop-clear" class="icon-btn" aria-label="清空搜索" hidden><i data-icon="x" data-size="15"></i></button>
+                </form>
+            </div>
+        </div>
+        <div id="shop-results" aria-live="polite"></div>
+        <div class="between pager" id="shop-pager" hidden></div>
+    </section>
+    <section id="vendors" hidden>
+        <div class="page-heading">
+            <div class="row"><h1>商家资源库</h1><span id="total-count" role="status" aria-atomic="true"></span></div>
+            <div class="row actions">
+                <form id="search" class="input-wrap" role="search">
+                    <button type="submit" aria-label="搜索商家" class="icon-btn"><i data-icon="search"></i></button>
+                    <input name="keyword" aria-label="搜索商家" placeholder="搜索商家、方案或 #编号" title="可搜名称、分类、服务内容、地址及联系方式，输入 #编号 可精确查询" maxlength="100" autocomplete="off">
+                    <button type="button" id="clear" class="icon-btn" aria-label="清空搜索" hidden><i data-icon="x" data-size="16"></i></button>
+                </form>
+                <button class="btn" id="choose-date" hidden><i data-icon="calendar-days" data-size="17"></i><span>查档期</span></button>
+                <button class="btn" id="compare-open" title="商家对比" aria-label="商家对比" hidden><i data-icon="compare" data-size="17"></i><span class="compare-caption">商家对比</span><span class="tiny-count" hidden></span></button>
+                <button class="btn primary" id="add" hidden><i data-icon="plus" data-size="19"></i>新增商家</button>
+            </div>
+        </div>
+        <div class="filters">
+            <div id="category-bar" class="row" aria-label="商家分类"></div>
+            <div class="row tools">
+                <label class="select-tool"><span id="status-text">全部状态</span><i data-icon="chevron-down" data-size="14"></i>
+                    <select id="status" aria-label="合作状态">
+                        <option value="">全部状态</option><option value="bookable" id="bookable-only">可预约</option><option>已合作</option><option>待合作</option><option>待审核</option>
+                    </select>
+                </label>
+                <label class="select-tool" title="商家排序"><i data-icon="arrow-down-up" data-size="15"></i><span id="sort-text">最新添加</span>
+                    <select id="sort" aria-label="商家排序">
+                        <option value="newest">最新添加</option>
+                        <option value="priceAsc">起价从低到高</option>
+                        <option value="priceDesc">起价从高到低</option>
+                    </select>
+                </label>
+                <button id="favorites" class="row" aria-pressed="false"><i data-icon="heart" data-size="16"></i>收藏</button>
+                <div class="view-toggle">
+                    <button id="grid" class="icon-btn" title="卡片视图" aria-label="卡片视图"><i data-icon="layout-grid" data-size="17"></i></button>
+                    <button id="list" class="icon-btn" title="列表视图" aria-label="列表视图"><i data-icon="list"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="service-search">
+            <div id="service-ideas" aria-label="常用服务关键词"></div>
+            <button id="price-limit" type="button" class="limit-button" aria-label="设置报价上限"><span>预算不限</span><i data-icon="chevron-down" data-size="14"></i></button>
+        </div>
+        <div id="vendor-filter-note" class="filter-note" hidden>
+            <span id="filter-summary"></span>
+            <button id="reset-vendors" class="link row"><i data-icon="rotate-ccw" data-size="14"></i>清空筛选</button>
+        </div>
+        <div id="results" aria-live="polite"></div>
+        <span id="card-readout" class="sr-only" role="status" aria-atomic="true"></span>
+        <div id="pager" class="between pager" hidden></div>
+        <div id="comparison-tray" hidden></div>
+    </section>
+    <section id="bookings" hidden>
+        <div class="page-heading">
+            <div class="row"><h1 id="booking-title">我的预约</h1><span id="booking-count" class="count"></span></div>
+            <div class="row">
+                <button class="btn" id="refresh-orders" aria-label="刷新预约" title="刷新预约"><i data-icon="refresh-cw" data-size="16"></i><span>刷新</span></button>
+                <a class="btn primary" id="go-shop" href="#merchants"><i data-icon="store" data-size="17"></i>预约商家</a>
+            </div>
+        </div>
+        <div class="between panel order-filters">
+            <div id="order-tabs" class="row" aria-label="预约状态"></div>
+            <div class="row order-tools">
+                <div class="input-wrap"><i data-icon="search"></i>
+                    <input type="search" id="order-query" maxlength="100" placeholder="搜索商家、方案或 #单号" aria-label="搜索预约" title="输入 #0001 精确搜索单号，也可搜索商家、方案、联系人、电话或账号">
+                </div>
+                <label class="row service-date"><span>服务日期</span><input type="date" id="order-date" aria-label="按服务日期筛选" title="按服务日期筛选"></label>
+                <button class="icon-btn" id="clear-orders" aria-label="清空预约筛选" title="清空筛选"><i data-icon="rotate-ccw"></i></button>
+            </div>
+        </div>
+        <div id="order-related" hidden></div>
+        <div id="order-rows" aria-live="polite"></div>
+        <div id="order-pager" class="between pager" hidden></div>
+    </section>
+    <section id="users" hidden>
+        <div class="page-heading">
+            <div class="row"><h1>用户管理</h1><span id="user-count" class="count"></span></div>
+            <div class="row people-filter">
+                <div class="input-wrap"><i data-icon="search"></i>
+                    <input type="search" id="user-query" maxlength="100" placeholder="搜索账号、昵称、城市或电话" aria-label="搜索用户">
+                </div>
+                <select id="user-state" aria-label="账号状态"><option value="">全部状态</option><option value="enabled">正常使用</option><option value="disabled">已停用</option></select>
+                <button class="icon-btn" id="refresh-users" aria-label="刷新用户列表" title="刷新列表"><i data-icon="refresh-cw"></i></button>
+            </div>
+        </div>
+        <div id="user-rows" class="panel" aria-live="polite"></div>
+        <div id="user-pager" class="between pager" hidden></div>
+    </section>
+    <section id="budget" hidden>
+        <div class="page-heading">
+            <h1>婚礼预算概览</h1>
+            <div class="row actions">
+                <button class="btn export-action" id="export" aria-label="导出明细" title="导出当前筛选的支出明细"><i data-icon="download" data-size="17"></i><span>导出明细</span></button>
+                <button class="btn primary" id="add-expense"><i data-icon="plus" data-size="19"></i>新增支出</button>
+            </div>
+        </div>
+        <div class="overview">
+            <section id="summary" class="panel"></section>
+            <section class="panel distribution">
+                <div class="between chart-head">
+                    <h2 id="chart-title">支出分布</h2>
+                    <div class="row">
+                        <select id="chart-scope" aria-label="图表范围"><option>全部支出</option><option>已支付</option><option>未支付</option></select>
+                        <div class="view-toggle" role="group" aria-label="图表类型">
+                            <button id="pie" class="icon-btn" aria-label="分类占比" title="分类占比" aria-pressed="true"><i data-icon="chart-pie" data-size="17"></i></button>
+                            <button id="bar" class="icon-btn" aria-label="付款进度" title="付款进度" aria-pressed="false"><i data-icon="chart-bar" data-size="17"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-area"></div>
+            </section>
+        </div>
+        <section class="panel records">
+            <div class="between records-head">
+                <h2>支出记录 <span id="bill-count"></span></h2>
+                <div class="row bill-tools">
+                    <div class="input-wrap">
+                        <i data-icon="search" data-size="16"></i>
+                        <input id="bill-query" aria-label="搜索支出" placeholder="搜索项目、商家或备注" maxlength="100" autocomplete="off">
+                        <button id="clear-bill-query" class="icon-btn" aria-label="清除关键词" hidden><i data-icon="x" data-size="15"></i></button>
+                    </div>
+                    <select id="bill-category" aria-label="支出分类"></select>
+                    <select id="bill-status" aria-label="支付状态"><option value="">全部状态</option><option>已支付</option><option>未支付</option><option>待支付</option><option>待结算</option></select>
+                    <select id="bill-sort" aria-label="支出排序">
+                        <option value="newest">日期从晚到早</option><option value="oldest">日期从早到晚</option>
+                        <option value="high">金额从高到低</option><option value="low">金额从低到高</option>
+                    </select>
+                </div>
+            </div>
+            <div id="bill-focus" class="filter-note">
+                <div id="upcoming" class="row"></div>
+                <button id="reset-bills" class="link row" hidden><i data-icon="rotate-ccw" data-size="14"></i>清空筛选</button>
+            </div>
+            <div id="bills" aria-live="polite"></div>
+            <div id="bill-pager" class="between pager" hidden></div>
+        </section>
+    </section>
+    <section id="assistant" hidden aria-label="AI 助手"></section>
+    <section id="suite-page" hidden aria-live="polite"></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<dialog id="page-preview" aria-labelledby="page-preview-title"></dialog>
+<dialog id="photo-viewer" aria-labelledby="photo-title">
+    <figure><img alt=""><figcaption id="photo-title"></figcaption></figure>
+    <button class="icon-btn" type="button" aria-label="关闭大图" autofocus><i data-icon="x" data-size="20"></i></button>
+</dialog>
+<dialog id="discard" class="compact" aria-labelledby="discard-title">
+    <form method="dialog">
+        <div class="dialog-head"><h2 id="discard-title">放弃未保存的修改？</h2></div>
+        <p class="form-body muted">关闭后，本次填写的内容将丢失。</p>
+        <div class="form-actions">
+            <button class="btn" value="keep" autofocus>继续编辑</button>
+            <button class="btn primary" value="discard">放弃修改</button>
+        </div>
+    </form>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script src="axios.js"></script>
+<script src="common.js?v=pages-8cbdc9c98e"></script>
+<script src="main.js?v=background-717f90e88b"></script>
+<script src="page-tools.js?v=pages-eb4ae4347a"></script>
+<script src="page-menu.js?v=pages-5f345700f8"></script>
+<script src="page-admin.js?v=pages-e11561fb19"></script>
+<script src="planning-tools.js?v=letter1"></script>
+<script src="plan-images.js?v=3e894a6dd8"></script>
+<script src="catalog.js?v=plan-photos-1"></script>
+<script src="upload-image.js?v=suite2"></script>
+<script src="merchant.js?v=tilt-1"></script>
+<script src="card-feedback.js?v=integrated-2"></script>
+<script src="card-tilt.js?v=tilt-4"></script>
+<script src="seller.js?v=tilt-1"></script>
+<script src="budget.js?v=shop1"></script>
+<script src="booking.js?v=messages-a7aec0df57"></script>
+<script src="account.js?v=shop-tabs3"></script>
+<script src="admin.js?v=shop1"></script>
+<script src="compare.js?v=integrated-3"></script>
+<script src="planner.js?v=tilt-1"></script>
+<script src="invitation-paper.js?v=letter1"></script>
+<script src="invitation.js?v=pages-18df0273ac"></script>
+<script src="assets/qrcode.js"></script>
+<script src="suite-tools.js?v=ai-8d0bb71ebe"></script>
+<script src="suite.js?v=messages-973837521a"></script>
+<script src="communication.js?v=ai-dc71b9344d"></script>
+<script src="market.js?v=messages-43ec670675"></script>
+<script src="weather.js?v=suite2"></script>
+<script src="together.js?v=pages-12264e14f2"></script>
+<script src="banquet.js?v=pages-535b37e631"></script>
+<script src="estimator.js?v=ai-4948652b65"></script>
+<script src="assistant.js?v=ai-609aa2e286"></script>
+</body>
+</html>

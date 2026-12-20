@@ -1,0 +1,194 @@
+/* 工作台操作与请柬正文分开，导出时只携带 invitation-paper.css。 */
+#invitations .page-heading {border-bottom: 1px solid var(--line); margin-bottom: 26px}
+#invitations .page-heading .btn {gap: 7px}
+.inv-demo {color: #825124; font-size: 13px; line-height: 1.8}
+.inv-privacy {font-size: 12px; line-height: 1.8; color: var(--muted)}
+#invitations > .inv-demo {margin: -5px 0 18px}
+.inv-section-head {margin-bottom: 18px}
+.inv-section-head h2 {font-size: 20px}
+.inv-section-head p {margin-top: 7px; line-height: 1.8}
+#invitation-choices,#invitation-items {display: grid; gap: var(--gap); grid-template-columns: repeat(4,minmax(0,1fr))}
+.inv-template {position: relative; padding: clamp(10px,1.1vw,17px); border-radius: 15px}
+.inv-template .inv-art {overflow: hidden; border-radius: 7px; background: var(--linen-100)}
+.inv-template-caption {padding: 16px 4px 2px; gap: 6px}
+.inv-template-caption h3,.inv-record h3 {font: 660 18px/1.5 var(--serif); letter-spacing: .035em}
+.inv-template-caption p,.inv-photo p {font-size: 12px; color: var(--muted); margin-top: 4px}
+.inv-use {display: inline-flex; gap: 6px; align-items: center; color: var(--wine); white-space: nowrap; font-weight: 560; font-size: 13px}
+.inv-use::after {content: ""; position: absolute; inset: 0; border-radius: 15px}
+.inv-use:focus-visible {outline: none}
+.inv-use:focus-visible::after {outline: 2px solid var(--focus); outline-offset: 2px}
+.inv-template:hover,.inv-record:focus-within {border-color: #cdaca7; box-shadow: var(--lift)}
+
+#invitation-library {margin: 0 0 34px; scroll-margin: 18px}
+#invitation-search {width: min(320px,100%)}
+#invitation-keyword {height: 39px}
+#invitation-items {grid-template-columns: repeat(3,minmax(0,1fr))}
+.inv-record {
+    display: grid; grid-template-columns: minmax(82px,29%) minmax(0,1fr); gap: 14px 17px;
+    padding: clamp(14px,1.35vw,20px); align-items: center;
+}
+.inv-thumb {display: block; overflow: hidden; border-radius: 6px; width: 100%; max-width: 110px; align-self: center}
+.inv-thumb-art {display: block; pointer-events: none}
+.inv-record-info {min-width: 0}
+.inv-record-theme {font-size: 12px; color: var(--wine)}
+.inv-record-info .icon-btn {margin: -4px -6px -3px 0}
+.inv-record h3 {margin: 2px 0 10px; font-size: 17px}
+.inv-meta {gap: 7px; font-size: 13px; color: var(--muted); margin-top: 5px}
+.inv-record h3,.inv-meta span {white-space: nowrap; text-overflow: ellipsis; overflow: hidden}
+.inv-record-actions {grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: 14px; gap: 8px}
+.inv-record-actions .btn {padding-inline: 9px; flex: 1; gap: 5px; font-size: 13px; min-height: 36px}
+.inv-record-actions .primary {flex-grow: 1.45}
+.inv-no-match {grid-column: 1/-1; padding: 38px 15px; text-align: center; color: var(--muted); border: 1px dashed var(--clay-300); border-radius: var(--radius)}
+#invitation-pager {margin-top: 18px}
+
+/* 大屏左右对照输入与预览，手机切换同一表单。两种视图共用未保存保护。 */
+dialog.inv-editor {width: min(945px,95vw); height: min(750px,92dvh); overflow: hidden}
+.inv-editor[open],.inv-editor #editor {display: flex; flex-direction: column; min-height: 0}
+.inv-editor #editor {flex: 1}
+.inv-editor .dialog-head,.inv-editor .form-actions {flex: none}
+.inv-editor .dialog-head {justify-content: flex-start; gap: 16px}
+.inv-editor .dialog-head .icon-btn {margin-left: 0}
+.inv-editor .dialog-head .inv-toggle {margin: 0 0 0 auto; display: inline-flex; gap: 6px; align-items: center; font-size: 13px; min-height: 33px}
+.inv-editor .form-body {flex: 1; min-height: 0; grid-template-columns: minmax(0,1.34fr) minmax(0,1fr); gap: 0; padding: 0}
+.inv-editor #editor .error-text {padding: 10px 22px; margin: 0; border-top: 1px solid var(--line); max-height: 20dvh; overflow-y: auto}
+.inv-fields {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start;
+    min-height: 0; gap: 17px 16px; overflow: auto; padding: 24px 26px; scrollbar-width: thin;
+}
+.inv-fields input[type="date"],.inv-fields input[type="time"] {padding-inline: 10px; appearance: none}
+.inv-fields .field {gap: 7px}
+.inv-fields small {color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 4px}
+.inv-variants {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px}
+.inv-variants button {
+    display: flex; align-items: center; gap: 6px; justify-content: center; min-height: 40px; font-size: 13px;
+    font-weight: 500; border: 1px solid var(--line); color: var(--soft-ink); border-radius: var(--radius-sm);
+}
+.inv-variants button span {width: 10px; height: 10px; border-radius: 50%}
+.inv-variants button[aria-pressed="true"] {border-color: var(--wine); color: var(--deep); background: var(--merlot-50); box-shadow: 0 0 0 .5px var(--wine)}
+.inv-variants button:hover {border-color: var(--merlot-600)}
+.inv-photo {display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 10px; background: var(--linen-50)}
+.inv-photo img {width: 48px; height: 58px; flex: none; border-radius: 5px; object-fit: cover}
+.inv-photo .row {gap: 5px 16px; flex-wrap: wrap}
+.inv-photo .link {font-size: 13px; display: inline-flex; align-items: center; gap: 6px; min-height: 25px}
+.inv-photo p {line-height: 1.6}
+.inv-optional {border-top: 1px solid var(--line); padding-top: 12px}
+.inv-optional summary {display: flex; gap: 2px; align-items: center; min-height: 33px; color: var(--soft-ink); font-weight: 500; cursor: pointer}
+.inv-optional summary::-webkit-details-marker {display: none}
+.inv-optional summary svg {margin-left: auto}
+.inv-optional[open] summary svg {transform: rotate(180deg)}
+.inv-optional .field {margin-top: 14px}
+.inv-optional textarea {height: 102px; line-height: 1.75}
+.inv-optional p {margin-top: 6px}
+.inv-editor .form-actions .inv-local.link {margin-right: auto; flex: none; color: var(--muted); font-size: 13px; min-height: 38px}
+.inv-editor .form-actions .inv-local.link:hover {color: var(--wine)}
+.inv-editor #toast,.inv-proof-dialog #toast {bottom: max(76px,env(safe-area-inset-bottom)); pointer-events: none}
+.inv-crop-hint {display: none}
+.inv-crop {display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--soft-ink); padding-inline: 3px; flex: none}
+.inv-crop label,.inv-crop button {flex: none}
+.inv-crop button {min-height: 36px; padding-inline: 4px}
+.inv-crop input#inv-position {
+    cursor: pointer; accent-color: var(--wine); width: 100%; height: 34px; padding: 0;
+    box-shadow: none; background: transparent; margin: 0; border: 0;
+}
+.inv-crop input#inv-position:focus-visible {outline: 2px solid var(--focus); outline-offset: 1px}
+.inv-preview {background: #f4efe9 url("assets/paper.svg"); border-left: 1px solid var(--line); padding: 16px 23px 21px; min-height: 0; display: flex; flex-direction: column; gap: 12px}
+.inv-preview-label {color: var(--soft-ink); font-size: 13px; font-weight: 550}
+.inv-preview-label small {font-size: 12px; color: var(--muted); font-weight: 400}
+.inv-scroll {
+    min-height: 0; width: 100%; max-width: 354px; margin-inline: auto; overflow: auto;
+    scrollbar-width: thin; border-radius: 7px; box-shadow: 0 5px 18px #38291c18; outline-offset: 3px;
+}
+.inv-editor.inv-viewing {width: min(548px,96vw); height: min(950px,94dvh)}
+.inv-editor.inv-viewing .form-body {display: flex; flex-direction: column}
+.inv-editor.inv-viewing .inv-fields,.inv-editor.inv-viewing .inv-preview-label {display: none}
+.inv-editor.inv-viewing .inv-preview {flex: 1; padding: 0; border: 0}
+.inv-editor.inv-viewing .inv-scroll {max-width: none; border-radius: 0}
+.inv-editor.inv-viewing .inv-preview {gap: 0}
+.inv-editor.inv-viewing .inv-crop {padding: 5px 17px; border-top: 1px solid var(--line)}
+dialog.inv-proof-dialog {width: min(514px,95vw); scroll-padding: 0}
+.inv-proof-dialog .dialog-head,.inv-proof-dialog .form-actions {z-index: 3}
+.inv-proof-dialog .form-actions {justify-content: center}
+.inv-proof-dialog .form-actions button {flex: 1}
+@media (min-width:900px) {
+    dialog.inv-proof-dialog,dialog.inv-editor.inv-viewing {width: min(94vw,clamp(740px,94dvh,1000px))}
+    .inv-editor.inv-viewing .inv-preview {background: var(--linen-50); justify-content: center}
+    .inv-editor.inv-viewing .inv-scroll {flex: 0 1 auto}
+    .inv-proof-dialog .form-actions button {flex: none}
+}
+@container desk (max-width: 1080px) {
+    #invitation-items {grid-template-columns: repeat(2,minmax(0,1fr))}
+    .inv-template-caption {padding-inline: 1px}
+    .inv-template-caption h3 {font-size: 16px}
+}
+@container desk (max-width: 845px) {
+    #invitation-choices {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@container desk (max-width: 655px) {
+    #invitation-items {grid-template-columns: 1fr}
+    .inv-record {grid-template-columns: 87px minmax(0,1fr)}
+}
+@container desk (max-width: 480px) {
+    #invitations .page-heading {margin-bottom: 18px}
+    .inv-section-head {margin-bottom: 13px}
+    .inv-section-head h2 {font-size: 18px}
+    .inv-section-head p {font-size: 13px; margin-top: 5px}
+    .inv-template {padding: 7px; border-radius: 11px}
+    .inv-template-caption {padding: 10px 3px 4px}
+    .inv-template-caption h3 {font-size: 15px; letter-spacing: 0}
+    .inv-template-caption p {font-size: 11px; margin-top: 2px}
+    .inv-use {font-size: 12px; gap: 2px}
+    .inv-use svg {width: 13px}
+    #invitation-library .inv-section-head {flex-wrap: wrap; gap: 12px}
+    #invitation-library {margin-bottom: 27px}
+    #invitation-search {width: 100%}
+    #invitation-choices {gap: 12px}
+}
+@container desk (max-width: 335px) {
+    .inv-use svg,.inv-record-actions .btn:not(.primary) svg {display: none}
+    .inv-record-actions .btn {padding-inline: 6px}
+    .inv-record {gap: 12px}
+    .inv-template-caption h3 {font-size: 14px}
+}
+@media (min-width:741px) {
+    body:not(.admin,.seller) .top nav {min-height: 0; flex-shrink: 1; overflow-y: auto; scrollbar-width: thin}
+    body:not(.admin,.seller) #nav-tools {flex-shrink: 0}
+}
+@media (min-width:761px) and (max-width:900px) {
+    .inv-fields {padding: 19px; gap: 14px}
+    .inv-variants {grid-template-columns: repeat(2,minmax(0,1fr))}
+    .inv-preview {padding-inline: 16px}
+}
+@media (max-width:760px) {
+    dialog.inv-editor {width: min(545px,96vw); height: min(740px,94dvh)}
+    .inv-editor .form-body {display: flex; flex-direction: column}
+    .inv-editor:not(.inv-viewing) .inv-preview {display: none}
+    .inv-crop-hint {display: block}
+    .inv-editor .dialog-head {gap: 10px; padding: 12px 17px}
+    .inv-editor .dialog-head h2 {font-size: 18px}
+    .inv-fields {padding: 17px; gap: 14px 12px; flex: 1}
+    .inv-fields .field {gap: 5px}
+    .inv-variants {gap: 6px}
+    .inv-variants button {font-size: 12px; gap: 4px}
+    .inv-variants button span {width: 8px; height: 8px}
+    .inv-editor .form-actions,.inv-proof-dialog .form-actions {padding: 12px 16px; gap: 8px}
+    .inv-editor .form-actions .btn {font-size: 13px; padding-inline: 11px; min-height: 40px}
+    .inv-fields input:not([type="hidden"],[type="file"]) {padding-inline: 9px}
+    .inv-fields input[type="date"],.inv-fields input[type="time"] {font-size: 14px}
+}
+@media (max-width:400px) {
+    .inv-variants {grid-template-columns: repeat(2,minmax(0,1fr))}
+    .inv-variants button {min-height: 34px; font-size: 13px}
+    .inv-photo {padding: 10px; gap: 10px}
+    .inv-photo img {width: 40px; height: 55px}
+    .inv-editor .form-actions {gap: 6px; padding-inline: 11px}
+    .inv-editor .form-actions .btn {padding-inline: 8px}
+}
+@media (max-width:355px) {
+    .inv-fields {padding: 14px 13px; gap: 12px 9px}
+    .inv-fields input[type="date"] {font-size: 12px; padding-inline: 4px}
+    .inv-fields input:not([type="hidden"],[type="file"]) {padding-inline: 6px}
+    .inv-fields .field {font-size: 13px}
+    .inv-editor .form-actions .btn {font-size: 12px; padding-inline: 7px}
+    .inv-editor .form-actions .inv-local.link {font-size: 12px}
+    body:not(.admin,.seller) .top nav a {letter-spacing: 0; font-size: 10px}
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xf.mapper.BookingMapper">
+    <!-- 客户查询固定带上自己的 userId，管理员可审核全部订单。 -->
+    <sql id="source">
+        FROM booking b JOIN userInfo u ON u.id=b.userId
+        LEFT JOIN bookingPlan bp ON bp.bookingId=b.id
+        LEFT JOIN fulfillment flow ON flow.booking_id=b.id
+        LEFT JOIN service_review rev ON rev.booking_id=b.id
+        LEFT JOIN bookingPromotion promo ON promo.bookingId=b.id
+        LEFT JOIN booking_campaign bc ON bc.booking_id=b.id
+        WHERE 1=1
+        <if test="owner != null">AND b.userId=#{owner}</if>
+    </sql>
+    <sql id="filters">
+        <include refid="source"/>
+        <if test="q.status != ''">AND b.status=#{q.status}</if>
+        <if test="q.merchantId != null">AND b.merchantId=#{q.merchantId}</if>
+        <if test="q.eventDate != null">AND b.eventDate=#{q.eventDate}</if>
+        <choose>
+            <when test="q.exactId != null">AND b.id=#{q.exactId}</when>
+            <when test="q.keyword != ''">
+                AND (LOCATE(LOWER(#{q.keyword}), LOWER(b.merchantName)) > 0
+                  OR LOCATE(LOWER(#{q.keyword}), LOWER(bp.title)) > 0
+                  OR LOCATE(LOWER(#{q.keyword}), LOWER(b.contactName)) > 0
+                  OR LOCATE(LOWER(#{q.keyword}), LOWER(u.account)) > 0
+                  OR LOCATE(#{q.keyword},b.phone) > 0
+                  OR CAST(b.id AS CHAR(20)) = #{q.keyword})
+            </when>
+        </choose>
+    </sql>
+    <select id="count" resultType="int">
+        SELECT COUNT(*) <include refid="filters"/>
+    </select>
+    <select id="getAll" resultType="com.xf.entity.Booking">
+        SELECT b.*,u.account,bp.planNo,flow.step_code AS stepCode,flow.proposed_price AS proposedPrice,
+            flow.seller_note AS sellerNote,COALESCE(flow.list_price,promo.originalPrice) AS listPrice,
+            COALESCE(flow.discount,promo.discount) AS discount,flow.offer_title AS offerTitle,
+            CASE WHEN rev.booking_id IS NULL THEN FALSE ELSE TRUE END AS reviewed,bp.title AS planTitle <include refid="filters"/>
+        ORDER BY b.id DESC LIMIT #{q.pageSize} OFFSET #{q.offset}
+    </select>
+    <select id="getById" resultType="com.xf.entity.Booking">
+        SELECT b.*,u.account,bp.planNo,flow.step_code AS stepCode,flow.proposed_price AS proposedPrice,
+            flow.seller_note AS sellerNote,COALESCE(flow.list_price,promo.originalPrice) AS listPrice,
+            COALESCE(flow.discount,promo.discount) AS discount,flow.offer_title AS offerTitle,
+            CASE WHEN rev.booking_id IS NULL THEN FALSE ELSE TRUE END AS reviewed,bp.title AS planTitle,bp.summary AS planSummary,
+            bp.details AS planDetails,bp.notice AS planNotice,
+            promo.promotionId,promo.originalPrice,bc.campaign_id AS campaignId,
+            COALESCE(bc.rule_text,promo.ruleText) AS ruleText <include refid="source"/> AND b.id=#{id}
+    </select>
+    <select id="lockById" resultType="com.xf.entity.Booking">
+        SELECT * FROM booking WHERE id=#{id} FOR UPDATE
+    </select>
+    <select id="occupied" resultType="int">
+        SELECT COUNT(*) FROM booking WHERE merchantId=#{merchantId} AND eventDate=#{date}
+            AND status IN ('已确认','已完成')
+    </select>
+    <select id="submitted" resultType="int">
+        SELECT COUNT(*) FROM booking WHERE userId=#{userId} AND merchantId=#{merchantId}
+            AND eventDate=#{date} AND status IN ('待审核','已确认','已完成')
+    </select>
+    <insert id="add" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO booking(userId,merchantId,merchantName,category,price,eventDate,contactName,phone,notes)
+        VALUES (#{userId},#{merchantId},#{merchantName},#{category},#{price},#{eventDate},#{contactName},#{phone},#{notes})
+    </insert>
+    <insert id="savePlan">
+        INSERT INTO bookingPlan(bookingId,planNo,title,summary,details,notice)
+        VALUES (#{id},#{planNo},#{planTitle},#{planSummary},#{planDetails},#{planNotice})
+    </insert>
+    <update id="update">
+        UPDATE booking SET status=#{status}, price=#{price}, reply=#{reply}, received=#{received}, updatedAt=CURRENT_TIMESTAMP,
+            versionNo=versionNo+1 WHERE id=#{id} AND versionNo=#{versionNo}
+    </update>
+    <insert id="addPayment">
+        INSERT INTO bookingPayment(bookingId,amount,paidOn,notes)
+        VALUES(#{bookingId},#{amount},#{paidOn},#{notes})
+    </insert>
+    <select id="payments" resultType="com.xf.entity.BookingPayment">
+        SELECT id, bookingId, amount, paidOn, notes FROM bookingPayment
+        WHERE bookingId=#{bookingId} ORDER BY paidOn DESC, id DESC
+    </select>
+
+    <!-- 经营统计只取平台商家、订单和收款流水，不读客户的婚礼预算或私人商家。 -->
+    <sql id="publicCatalog">
+        FROM merchant m JOIN userProfile p ON p.userId=m.userId
+        LEFT JOIN merchantPublication pub ON pub.merchantId=m.id
+        WHERE (p.roleCode='ADMIN' OR (p.roleCode='MERCHANT' AND p.enabled=TRUE AND pub.published=TRUE))
+    </sql>
+    <select id="summary" resultType="map">
+        SELECT
+            (SELECT COUNT(*) <include refid="publicCatalog"/>) AS merchants,
+            (SELECT COUNT(*) <include refid="publicCatalog"/> AND m.status='已合作') AS bookable,
+            (SELECT COUNT(*) FROM userProfile WHERE roleCode='CUSTOMER') AS customers,
+            (SELECT COUNT(*) FROM userProfile WHERE roleCode='CUSTOMER' AND enabled=FALSE) AS disabled,
+            (SELECT COALESCE(SUM(amount),0) FROM bookingPayment) AS revenue,
+            COUNT(*) AS orders,
+            COUNT(CASE WHEN status='待审核' THEN 1 END) AS pending,
+            COUNT(CASE WHEN status='已确认' THEN 1 END) AS confirmed,
+            COUNT(CASE WHEN status='已完成' THEN 1 END) AS completed,
+            COUNT(CASE WHEN status='已拒绝' THEN 1 END) AS declined,
+            COUNT(CASE WHEN status='已取消' THEN 1 END) AS cancelled,
+            COALESCE(SUM(CASE WHEN status IN ('已确认','已完成') THEN price ELSE 0 END),0) AS contracted,
+            COALESCE(SUM(CASE WHEN status='已确认' THEN price-received ELSE 0 END),0) AS outstanding
+        FROM booking
+    </select>
+    <select id="monthlyOrders" resultType="map">
+        SELECT YEAR(createdAt) AS yr, MONTH(createdAt) AS mon, COUNT(*) AS total
+        FROM booking WHERE createdAt >= #{firstDay}
+        GROUP BY YEAR(createdAt), MONTH(createdAt)
+    </select>
+    <select id="monthlyRevenue" resultType="map">
+        SELECT YEAR(paidOn) AS yr, MONTH(paidOn) AS mon, SUM(amount) AS total
+        FROM bookingPayment WHERE paidOn >= #{firstDay}
+        GROUP BY YEAR(paidOn), MONTH(paidOn)
+    </select>
+    <select id="categories" resultType="map">
+        SELECT m.category,COUNT(*) AS total <include refid="publicCatalog"/>
+        GROUP BY m.category ORDER BY total DESC, m.category ASC
+    </select>
+    <select id="priorities" resultType="map">
+        SELECT b.id, merchantName AS title, CAST(eventDate AS CHAR(10)) AS daykey,
+               status, price - received AS balance
+        FROM booking b LEFT JOIN fulfillment f ON f.booking_id=b.id
+        WHERE (status = '待审核' AND (f.step_code IS NULL OR f.step_code='ADMIN'))
+           OR (status = '已确认' AND (price > received OR eventDate &lt;= CURRENT_DATE))
+        ORDER BY CASE WHEN status = '待审核' THEN 0 ELSE 1 END, eventDate, id
+        LIMIT 4
+    </select>
+</mapper>

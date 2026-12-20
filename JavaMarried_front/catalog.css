@@ -1,0 +1,251 @@
+/* 同一组商家信息在卡片、详情、对比和预约中采用一致的金额与服务层级。 */
+#vendors .filters { margin-bottom: 8px; }
+.service-search, #service-ideas, .limit-button { display: flex; align-items: center; }
+.service-search { margin: 0 0 19px; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+#service-ideas { padding: 2px 0; gap: 4px; min-width: 0; flex-wrap: wrap; }
+#service-ideas > span { margin: 0 9px 0 12px; font-size: 12px; }
+#service-ideas > span::after { content: ""; border-right: 1px solid var(--clay-300); margin-left: 14px; }
+#service-ideas button, .limit-button {
+    font-size: 13px; padding: 0 11px; border-radius: 8px; min-height: 32px; white-space: nowrap;
+    color: var(--soft-ink); flex: none; font-weight: 450;
+}
+.limit-button { gap: 7px; padding-inline: 12px; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--line); }
+#service-ideas [aria-pressed="true"], .limit-button.active, .quick-prices [aria-pressed="true"] {
+    background: #f1e2e2; color: var(--deep); font-weight: 600; border-color: #e2cacc;
+}
+.quick-prices { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+.quick-prices button { border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 36px; font-size: 13px; }
+#remove-limit { justify-self: start; }
+#vendor-filter-note { margin: -6px 0 17px; padding: 0 2px; }
+.category-label { max-width: calc(100% - 24px); }
+.category-label span, .card-spec { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.merchant-card { display: flex; flex-direction: column; }
+.merchant-card .cover-photo { flex: none; }
+.merchant-card .card-info { display: flex; flex-direction: column; flex: 1; }
+.card-info .location:has(+ .card-spec) { margin: 5px 0 6px; }
+.card-spec { color: var(--soft-ink); font-size: 13px; margin: 0 0 13px; line-height: 1.6; }
+.card-foot { margin-top: auto; }
+.price .price-from { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 450; }
+.card-book.view-plans { gap: 3px; color: var(--wine); background: var(--merlot-50); font-weight: 550; padding: 7px 7px 7px 11px; }
+.card-book.view-plans svg { stroke-width: 2; }
+.merchant-list .card-book.view-plans { padding-inline: 8px 5px; }
+@container (max-width: 266px) {
+    .card-spec { font-size: 12px; }
+    .card-info .price.wide-price { font-size: 14px; }
+}
+
+/* 方案单。左侧为商家与实景，右侧在选项内展开服务明细，底部保留当前总价。 */
+dialog.detail.service-detail { width: min(918px,94vw); isolation: isolate; }
+.service-detail .dialog-head, .service-detail .form-actions { z-index: 4; }
+.service-layout {
+    display: grid; grid-template-columns: minmax(0,.87fr) minmax(0,1.13fr);
+    align-items: start; gap: clamp(20px,2.25vw,32px); padding: 26px; overflow-wrap: anywhere;
+}
+.service-overview { min-width: 0; }
+.service-overview .detail-picture { margin-bottom: 19px; }
+.service-overview .detail-img { aspect-ratio: 1.27; border-radius: 13px; background: var(--linen-100); }
+.service-intro { padding: 0 2px; }
+.service-category { color: var(--muted); font-size: 13px; }
+.service-category span span { margin: 0 4px; }
+.service-intro h2 { font: 690 24px/1.48 var(--serif); margin: 6px 0; letter-spacing: .035em; }
+.service-contact { display: flex; align-items: baseline; gap: 6px; color: var(--soft-ink); font-size: 13px; line-height: 1.75; margin-top: 4px; white-space: pre-line; }
+.service-contact span { color: var(--muted); flex: none; margin-right: 6px; }
+.service-contact .icon { align-self: flex-start; margin-top: 4px; }
+.sample-disclaimer { color: var(--muted); font-size: 12px; margin-top: 13px; }
+.service-offers { min-width: 0; }
+.plan-options { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+.plan-options legend {
+    font-weight: 650; font-size: 17px; padding: 0; width: 100%; display: flex;
+    align-items: center; justify-content: space-between; margin: 0 0 13px;
+}
+.plan-options legend small { font-weight: 450; font-size: 13px; color: var(--muted); }
+.plan-option {
+    position: relative; cursor: pointer; display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 4px 11px;
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 14px 16px;
+    scroll-margin-block: 12px;
+}
+.plan-option + .plan-option { margin-top: 10px; }
+.plan-option:has(:checked) {
+    border-color: #b36c7b; background: linear-gradient(110deg,#fdf5f4,#fffaf7);
+    box-shadow: inset 0 0 0 .5px #b36c7b, 0 2px 6px #61253408;
+}
+.plan-option input[type="radio"] {
+    position: absolute; left: 16px; top: 18px; width: 18px; height: 18px; margin: 0; padding: 0; opacity: 0;
+}
+.plan-option:has(:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; }
+.plan-indicator {
+    display: grid; place-items: center; border: 1px solid #c5b7b1; color: transparent;
+    border-radius: 50%; background: white; width: 18px; height: 18px; margin-top: 3px; pointer-events: none;
+}
+.plan-indicator .icon { stroke-width: 2.5; }
+.plan-option input:checked + .plan-indicator { background: var(--wine); border-color: var(--wine); color: white; }
+.plan-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.plan-heading strong { font-size: 15px; font-weight: 650; }
+.plan-heading b { margin-left: auto; color: var(--wine); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 680; }
+.plan-summary, .plan-details { grid-column: 2; font-size: 13px; line-height: 1.72; color: var(--muted); }
+.plan-summary { color: var(--soft-ink); }
+.plan-details { display: none; padding-top: 4px; white-space: pre-line; }
+.plan-option input:checked ~ .plan-details { display: block; }
+.service-note { margin: 17px 2px 0; }
+.service-note h3 { font-size: 13px; font-weight: 600; color: var(--soft-ink); }
+.service-note p, .booking-includes p, .order-offer p { margin: 5px 0 0; font-size: 13px; color: var(--muted); line-height: 1.75; white-space: pre-line; }
+.service-detail .availability { padding: 12px 0 0; margin: 0; }
+.service-detail #open-bills { padding: 13px 0 0; margin-top: 14px; width: 100%; border-top: 1px solid var(--line); font-size: 13px; }
+.service-footer { align-items: center; flex-wrap: wrap; }
+.selected-quote { margin-right: auto; display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; }
+.selected-quote span { color: var(--muted); font-size: 13px; }
+.selected-quote strong { color: var(--wine); font-size: 23px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.selected-quote small, .booking-includes small { display: block; color: #975227; font-size: 12px; }
+.selected-quote small:empty { display: none; }
+
+/* 预约、对比及后台维护使用相同的方案标题和规格排版。 */
+.booking-includes { margin-top: -7px; background: var(--paper); border-radius: 10px; padding: 12px 15px; overflow-wrap: anywhere; }
+.booking-includes strong, .order-offer strong { font-weight: 550; font-size: 13px; color: var(--soft-ink); }
+.booking-includes details { color: var(--wine); font-size: 13px; padding-top: 7px; }
+.booking-includes summary { cursor: pointer; width: fit-content; }
+.booking-includes small { margin-top: 6px; }
+.order-offer { border-bottom: 1px solid var(--line); padding: 4px 0 17px; margin-bottom: 16px; overflow-wrap: anywhere; }
+.order-offer h3 { margin: 0 0 5px; font-size: 16px; }
+.comparison .compare-choice {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; width: 100%; min-width: 0;
+    padding: 8px 11px; min-height: 38px; position: relative; background: white;
+    border-radius: 8px; border: 1px solid var(--control-line); font-weight: 550; color: var(--deep);
+}
+.compare-choice span { overflow-wrap: anywhere; }
+.compare-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.comparison .compare-plan { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.pair-nav, .compare-caption-small { display: none; }
+.comparison tr:has(.compare-plan) td { padding-block: 9px; }
+.comparison td { line-height: 1.72; }
+#cover-library > label { justify-content: space-between; font-weight: 550; font-size: 13px; margin: 0 0 12px; }
+#cover-group { width: auto; min-width: 9.2em; height: 35px; padding: 0 10px; }
+#cover-library #covers { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
+#cover-library #covers button { min-width: 0; overflow: hidden; aspect-ratio: 1.5; }
+.plan-editor { padding-top: 17px; border-top: 1px solid var(--line); }
+.plan-editor h3 { font-size: 16px; }
+.plan-editor > p { margin-top: 6px; }
+.plan-editor #add-plan { font-size: 13px; gap: 5px; min-height: 28px; }
+.plan-edit { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.plan-edit summary {
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; gap: 10px; align-items: center;
+    cursor: pointer; padding: 13px 15px; border-radius: inherit; list-style: none;
+}
+.plan-edit summary::-webkit-details-marker { display: none; }
+.plan-edit summary span { color: var(--muted); font-size: 12px; }
+.plan-edit summary strong { font-weight: 580; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.plan-edit summary b { color: var(--wine); font-weight: 620; font-variant-numeric: tabular-nums; }
+.plan-edit summary .icon { color: var(--muted); }
+.plan-edit[open] summary .icon { transform: rotate(180deg); }
+.plan-edit-row .between .link { flex: none; margin-left: auto; }
+.plan-edit-row {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 15px;
+    padding: 4px 15px 16px;
+}
+.plan-edit-row .link { font-size: 13px; }
+.plan-edit-row .field { font-size: 13px; gap: 6px; }
+.plan-edit-row .field input:read-only { color: var(--muted); background: #f2ede8; border-color: var(--line); }
+.plan-edit-row .field textarea { min-height: 76px; }
+@media (hover:hover) and (pointer:fine) {
+    #service-ideas button:hover, .quick-prices button:hover, .limit-button:hover { background: #f5eceb; color: var(--deep); }
+    .card-book.view-plans:hover { color: white; background: var(--wine); }
+    .plan-option:hover { border-color: #c7939c; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .view-plans .icon { transition: transform var(--press); }
+    .view-plans:hover .icon { transform: translateX(2px); }
+}
+@media (max-width: 890px) {
+    .service-layout { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); padding: 22px; gap: 20px; }
+    .service-overview .detail-img { aspect-ratio: 1.1; }
+    .plan-option { padding: 12px 13px; gap: 4px 9px; }
+    .plan-option input[type="radio"] { top: 16px; left: 13px; }
+    .plan-heading { column-gap: 8px; }
+    .selected-quote { gap: 3px 8px; }
+}
+@media (max-width: 740px) {
+    .service-search { gap: 8px; margin-bottom: 14px; }
+    #service-ideas { gap: 2px; }
+    #service-ideas > span { display: none; }
+    #service-ideas button, .limit-button { font-size: 12px; padding-inline: 9px; }
+    #service-ideas button { min-height: 34px; }
+    .limit-button { gap: 4px; }
+    .service-detail .service-layout { grid-template-columns: minmax(0,1fr); padding: 16px 18px 20px; gap: 18px; }
+    .service-overview { display: grid; grid-template-columns: minmax(100px,36%) minmax(0,1fr); gap: 14px; align-items: center; }
+    .service-overview .detail-picture { margin-bottom: 0; }
+    .service-overview .detail-img { aspect-ratio: 1.18; }
+    .service-overview .photo-tools { inset: auto auto 7px 7px; gap: 5px; }
+    .service-overview .photo-tools .icon-btn { width: 32px; height: 32px; }
+    .service-intro h2 { font-size: 20px; margin: 4px 0; }
+    .service-category { font-size: 12px; gap: 4px; }
+    .service-contact { font-size: 12px; margin-top: 2px; }
+    .sample-disclaimer { margin-top: 4px; font-size: 11px; }
+    .plan-options legend { font-size: 16px; margin-bottom: 10px; }
+    .plan-option + .plan-option { margin-top: 8px; }
+    .plan-heading strong { font-size: 14px; }
+    .plan-heading b { font-size: 15px; }
+    .service-footer { padding-block: 13px; gap: 9px; }
+    .selected-quote strong { font-size: 20px; }
+    .comparison .compare-choice { padding-inline: 7px; gap: 3px; font-size: 12px; }
+    .comparison { min-width: 100%; }
+    .comparison tr > :first-child { padding-inline: 10px 5px; width: 55px; }
+    .compare-scroll { container-type: inline-size; }
+    .compare-name { font-size: 13px; }
+    .compare-name .icon { display: none; }
+}
+@media (max-width: 600px) {
+    .comparison { min-width: calc(55px + var(--cols) * (100cqi - 55px) / 2); }
+    .compare-tip { padding: 10px 14px; font-size: 12px; line-height: 1.6; }
+    .compare-tip:has(.pair-nav) :is(.compare-caption-full,.icon:not(.pair-nav .icon)) { display: none; }
+    .compare-caption-small { display: block; margin-right: auto; color: var(--soft-ink); font-weight: 550; }
+    .pair-nav { display: flex; flex: none; align-items: center; gap: 3px; color: var(--ink); }
+    .pair-nav .icon-btn { height: 31px; width: 31px; background: var(--paper); color: var(--wine); }
+    .pair-nav span { text-align: center; min-width: 44px; font-variant-numeric: tabular-nums; }
+    .comparison th, .comparison td { padding: 10px 6px; }
+    .comparison th:first-child { font-size: 12px; }
+    .comparison .compare-head img { aspect-ratio: 1.34; }
+    .compare-head .icon-btn { width: 26px; height: 26px; inset: 5px 5px auto auto; }
+    .comparison td .btn { font-size: 12px; padding-inline: 7px; }
+}
+@media (max-width: 475px) {
+    #vendors .page-heading #compare-open .tiny-count { right: 0; }
+}
+@media (max-width: 530px) {
+    #service-ideas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 5px; }
+    #service-ideas button:focus-visible { outline-offset: -2px; }
+    .service-overview .detail-img { aspect-ratio: 1; }
+    .service-overview .photo-tools .icon-btn { width: 30px; height: 30px; }
+    .service-intro h2 { font-size: 18px; }
+    .service-category .badge { padding: 2px 5px; font-size: 11px; }
+    .selected-quote { width: 100%; }
+    .selected-quote small { margin-left: auto; }
+    .service-footer { padding: 11px 18px calc(14px + env(safe-area-inset-bottom)); }
+    .service-footer .btn { flex: 1; }
+    .service-detail { scroll-padding-bottom: 125px; }
+    .plan-edit summary { padding: 12px; gap: 6px; font-size: 13px; }
+    .plan-edit-row { padding: 3px 12px 12px; gap: 10px; }
+}
+@media (max-width: 420px) {
+    .service-detail .service-layout { padding-inline: 14px; }
+    .service-overview { gap: 11px; }
+    .service-overview .detail-img { aspect-ratio: .92; }
+    .quick-prices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .comparison .compare-choice { padding-inline: 5px; gap: 2px; }
+    .comparison td { padding-inline: 5px; }
+    .comparison .compare-choice .icon { width: 12px; }
+    .plan-edit-row { grid-template-columns: minmax(0,1fr); }
+    .service-footer { padding-inline: 14px; }
+    .service-footer .btn { gap: 5px; padding-inline: 10px; font-size: 13px; }
+    .service-overview .service-category { flex-wrap: wrap; }
+    .plan-option { padding: 11px 12px; gap: 4px 8px; }
+    .plan-summary, .plan-details { font-size: 12px; }
+    .plan-details { grid-column: 1/-1; }
+}
+@media (max-height: 520px) {
+    .service-detail .dialog-head, .service-detail .form-actions { position: static; }
+    .service-detail { scroll-padding: 12px; }
+}
+@media (forced-colors:active) {
+    .plan-option input[type="radio"] { opacity: 1; }
+    .plan-indicator { visibility: hidden; }
+    .plan-option:has(:checked) { outline: 2px solid Highlight; }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电子喜帖 · 禧联云</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ef;color:#392c29;font:15px/1.8 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(1260px,90vw);margin:0 auto;padding:clamp(36px,7vh,90px) 0 40px}
+header,footer{text-align:center}
+header>span{color:#8c3847;font:13px/1.6 Georgia,serif;letter-spacing:.3em}
+h1,h2{font-family:"Songti SC",STZhongsong,SimSun,serif;font-weight:600}
+h1{font-size:clamp(30px,3.2vw,44px);margin:9px 0;line-height:1.55;letter-spacing:.14em;padding-left:.14em}
+p{color:#72605a;margin:0;text-wrap:pretty}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,2.25vw,36px);margin:clamp(30px,5vh,56px) 0}
+a{display:block;text-decoration:none;color:inherit;min-width:0}
+a:focus-visible{outline:2px solid #853549;outline-offset:6px}
+.cover{aspect-ratio:1/1.45;overflow:hidden;box-shadow:0 13px 36px #35201416,0 2px 8px #3520140e;background:#eee9e0}
+iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+h2{margin:17px 0 0;letter-spacing:.04em;font-size:clamp(18px,1.5vw,23px);display:flex;justify-content:space-between;align-items:center}
+h2 span{color:#863948;font:21px/1 Georgia,serif}
+a:hover h2{color:#863948}
+a:hover .cover{outline:1px solid #b59275;outline-offset:4px}
+footer{border-top:1px solid #e2d7ca;padding:23px 0 0;font-size:13px}
+footer b{font-weight:500;color:#853748}
+@media(max-width:850px){nav{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}h2{margin-top:10px}header p{font-size:14px}}
+@media(max-width:480px){main{width:91vw}nav{gap:23px 14px}h2{font-size:17px}header>span{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+    <header>
+        <span lang="en">WEDDING INVITATIONS</span>
+        <h1>电子喜帖</h1>
+        <p>点选一张封面，打开完整喜帖。</p>
+    </header>
+    <nav aria-label="选择喜帖示例">
+        <a href="湖畔誓言.html"><div class="cover"><iframe src="湖畔誓言.html" title="湖畔誓言封面" aria-hidden="true" tabindex="-1" scrolling="no"></iframe></div><h2>湖畔誓言<span aria-hidden="true">↗</span></h2></a>
+        <a href="朱砂双喜.html"><div class="cover"><iframe src="朱砂双喜.html" title="朱砂双喜封面" aria-hidden="true" tabindex="-1" scrolling="no"></iframe></div><h2>朱砂双喜<span aria-hidden="true">↗</span></h2></a>
+        <a href="花园来信.html"><div class="cover"><iframe src="花园来信.html" title="花园来信封面" aria-hidden="true" tabindex="-1" scrolling="no"></iframe></div><h2>花园来信<span aria-hidden="true">↗</span></h2></a>
+        <a href="山海之约.html"><div class="cover"><iframe src="山海之约.html" title="山海之约封面" aria-hidden="true" tabindex="-1" scrolling="no"></iframe></div><h2>山海之约<span aria-hidden="true">↗</span></h2></a>
+    </nav>
+    <footer>
+        <p>进入<b>禧联云 · 客户工作台 → 电子喜帖</b>，填好两位新人的姓名、婚期和地点，即可制作自己的喜帖。</p>
+        <p>本页展示虚构示例。每份喜帖都可以单独保存，离线打开。</p>
+    </footer>
+</main>
+</body>
+</html>

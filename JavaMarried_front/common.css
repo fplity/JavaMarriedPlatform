@@ -1,0 +1,167 @@
+/* 字体与色彩均来自本地。字面为婚礼请柬，数字用于日程与金额。 */
+@font-face { font-family: WeddingSong; src: url("assets/wedding-song.woff2?v=71bbe85a") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Manrope; src: url("assets/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Bodoni; src: url("assets/bodoni-moda.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Pinyon; src: url("assets/pinyon.woff2") format("woff2"); font-display: swap; }
+
+:root {
+    color-scheme: light;
+    --merlot-900: #521929;
+    --merlot-800: #692337;
+    --merlot-700: #842e45;
+    --merlot-600: #963b52;
+    --merlot-100: #f3e3e4;
+    --merlot-50: #fbf2f2;
+    --clay-900: #302729;
+    --clay-700: #544b49;
+    --clay-600: #746865;
+    --clay-300: #dfd5ce;
+    --clay-200: #ebe4de;
+    --linen-100: #f5efe8;
+    --linen-50: #faf8f5;
+    --cream: #fffdf9;
+    --wine: var(--merlot-700);
+    --deep: var(--merlot-800);
+    --rose: var(--merlot-50);
+    --ink: var(--clay-900);
+    --muted: var(--clay-600);
+    --soft-ink: var(--clay-700);
+    --line: var(--clay-200);
+    --paper: var(--linen-50);
+    --surface: #fff;
+    --gold: #a27643;
+    --sage: #426959;
+    --focus: #9d445c;
+    --danger: #a5233f;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --gap: clamp(16px,1.55vw,24px);
+    --card-pad: clamp(18px,1.75vw,28px);
+    --shadow: 0 3px 8px #4d292105, 0 1px 3px #4d292104;
+    --lift: 0 9px 26px #51233110, 0 2px 5px #4d29210a;
+    --floating: 0 16px 44px #42232418, 0 4px 10px #42232408;
+    --ease-out: cubic-bezier(.23,1,.32,1);
+    --press: 140ms var(--ease-out);
+    --sans: Manrope, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --serif: WeddingSong, "Noto Serif SC", "Source Han Serif SC", "Songti SC", STZhongsong, SimSun, serif;
+    --display: Bodoni, Georgia, var(--serif);
+    --control-line: var(--clay-300);
+    --button-bg: linear-gradient(110deg, #8e334b, #78263c);
+    --button-shadow: inset 0 1px 0 #ffffff28, 0 2px 5px #60213514;
+    font: 14px/1.55 var(--sans);
+    color: var(--ink);
+    background-color: var(--paper);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, figure, dl, dd { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button, select { cursor: pointer; }
+button { background: none; border: none; padding: 0; }
+button:disabled { opacity: .5; cursor: default; }
+button, input, select, textarea, summary { scroll-margin-block: 12px; }
+html:has(#comparison-tray:not([hidden])):has(#vendors:not([hidden])) { scroll-padding-bottom: 90px; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 3px;
+}
+a { text-decoration: none; color: inherit; }
+h1, h2 { text-wrap: balance; }
+h1 { font: 700 clamp(26px,2.05vw,33px)/1.35 var(--serif); letter-spacing: .05em; }
+h2 { font: 680 19px/1.45 var(--serif); letter-spacing: .025em; }
+h3 { font-size: 16px; }
+::selection { background: #f1dadd; color: var(--merlot-900); }
+.icon { display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex: none; vertical-align: middle; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.row, .between, .brand { display: flex; align-items: center; gap: 10px; }
+.between { justify-content: space-between; }
+.brand { color: var(--wine); font: 720 26px/1.25 var(--serif); white-space: nowrap; letter-spacing: .11em; gap: 11px; }
+.brand img { width: 46px; height: 46px; }
+.brand b { font-weight: inherit; display: block; }
+.brand small { display: block; font: 600 8.5px/1.4 Manrope, sans-serif; letter-spacing: .235em; margin-top: 4px; }
+.link { color: var(--wine); font-weight: 550; }
+.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.btn, .icon-btn {
+    display: inline-flex; justify-content: center; align-items: center;
+    gap: var(--space-2); white-space: nowrap; border-radius: var(--radius-sm);
+    transition: transform 100ms var(--ease-out);
+}
+.btn { min-height: 40px; padding: 0 16px; background: var(--surface); border: 1px solid var(--control-line); font-weight: 500; box-shadow: 0 1px 2px #3a212005; }
+.btn.wide { width: 100%; height: 49px; font-size: 15px; }
+.btn.primary { background: var(--button-bg); border-color: #782c40; color: white; box-shadow: var(--button-shadow); }
+.icon-btn { color: var(--muted); width: 34px; height: 34px; flex: none; }
+@media (hover:hover) and (pointer:fine) {
+    .btn:hover:not(:disabled) { border-color: #cba0a6; color: var(--wine); background: var(--merlot-50); }
+    .btn.primary:hover:not(:disabled) { background: var(--deep); color: white; border-color: var(--deep); }
+    .icon-btn:hover:not(:disabled) { background: var(--rose); color: var(--wine); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :is(.btn,.icon-btn,.card-book,.favorite):active:not(:disabled,:focus-visible) {
+        transform: scale(.97); transition-duration: 140ms;
+    }
+}
+.field { display: grid; align-content: start; gap: 8px; font-weight: 500; min-width: 0; color: var(--soft-ink); }
+input:not([type="checkbox"],[type="file"]), select, textarea {
+    height: 42px; border-radius: var(--radius-sm); border: 1px solid var(--control-line);
+    padding: 0 13px; width: 100%; min-width: 0; background-color: var(--surface); outline: none; font-weight: 400;
+    color: var(--ink); box-shadow: inset 0 1px 2px #6a452804;
+}
+textarea { height: 80px; padding: 10px 13px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #827773; opacity: 1; }
+input:not([type="checkbox"],[type="file"]):focus, select:focus, textarea:focus {
+    border-color: var(--focus); box-shadow: 0 0 0 3px #922d4612;
+}
+.input-wrap { display: flex; position: relative; align-items: center; color: #867872; font-weight: 400; }
+.input-wrap > .icon { position: absolute; left: 14px; pointer-events: none; }
+.input-wrap input:not([type="checkbox"],[type="file"]) { padding: 0 40px 0 42px; }
+.input-wrap > button { position: absolute; right: 6px; }
+.error-text { color: var(--danger); font-size: 13px; }
+.toast {
+    position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    background: #362a2b; color: #fff; padding: 13px 20px; border-radius: 12px;
+    display: flex; align-items: center; gap: 10px; z-index: 100;
+    box-shadow: 0 6px 24px #30292b20; width: max-content; max-width: 92vw;
+}
+.toast.error { background: var(--deep); }
+.toast button { padding: 2px 0 2px 12px; border-left: 1px solid #fff5; color: #fbe1c3; white-space: nowrap; font-weight: 600; }
+.toast button:focus-visible { outline-color: #fff8ed; border-radius: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+    .toast, details[open] .popover { transition: transform 180ms var(--ease-out), opacity 150ms var(--ease-out); }
+    dialog[open] { transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out); }
+    dialog[open]::backdrop { transition: opacity 200ms var(--ease-out); }
+    @starting-style {
+        .toast { transform: translate(-50%,16%); opacity: 0; }
+        dialog[open]:not(:has(:focus-visible)) { transform: scale(.97); opacity: 0; }
+        dialog[open]::backdrop { opacity: 0; }
+        details[open] .popover { transform: scale(.97); opacity: 0; }
+    }
+}
+html[data-keyboard] *, html[data-keyboard] *::before, html[data-keyboard] *::after,
+html[data-keyboard] dialog::backdrop { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    html:not([data-keyboard]) :is(.toast,.card-notice) { transition: opacity 125ms var(--ease-out) !important; }
+    @starting-style { .toast { opacity: 0; } }
+}
+@media (max-width:740px) {
+    html { scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    html:has(#comparison-tray:not([hidden])):has(#vendors:not([hidden])) { scroll-padding-bottom: calc(145px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(84px + env(safe-area-inset-bottom)); font-size: 13px; }
+    .login-page .toast { bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .btn { min-height: 38px; }
+    input, textarea, select { font-size: 16px; }
+}
+@media (forced-colors: active) {
+    .btn, .icon-btn, [aria-pressed="true"], nav a[aria-current="page"] { border: 1px solid ButtonText; }
+}

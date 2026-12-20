@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="禧联云日常版 (8080)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.xf.test.LocalServer" />
+    <module name="JavaMarried" />
+    <option name="INCLUDE_PROVIDED_SCOPE" value="true" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="VM_PARAMETERS" value="-Djava.net.useSystemProxies=true" />
+    <envs>
+      <env name="JAVAMARRIED_PORT" value="8080" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
